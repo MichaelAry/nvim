@@ -35,7 +35,7 @@ vim.diagnostic.config({
 })
 
 -- Цветовая схема (задаётся темой, но фон явно укажем)
-vim.opt.background = "light"
+vim.opt.background = "dark"
 vim.opt.termguicolors = true
 
 -- Клавиши
@@ -78,4 +78,4 @@ vim.keymap.set("n", "<C-Right>", "<cmd>vertical resize +2<CR>", { desc = "Increa
 -- Выравнять размеры всех окон
 vim.keymap.set("n", "<leader>w=", "<C-w>=", { desc = "Equalize window sizes" })
 -- В settings.lua
-vim.keymap.set("n", "<leader>bb", "<C-^>", { desc = "Toggle last buffer" })
+vim.cmd("colorscheme habamax")
