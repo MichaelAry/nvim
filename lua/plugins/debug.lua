@@ -13,7 +13,7 @@ return {
                 local bin = require("workbench.run").cache(file) .. "/program"
                 local path = vim.fn.executable(bin) == 1 and bin or vim.fn.getcwd() .. "/"
                 if vim.fn.executable(bin) == 1 and vim.fn.getftime(bin) < vim.fn.getftime(file) then
-                  local choice = vim.fn.confirm("Собранный бинарник устарел. Пересобрать?", "&Да\n&Нет", 1)
+                  local choice = vim.fn.confirm("Built binary is out of date. Rebuild?", "&Yes\n&No", 1)
                   if choice == 1 then
                     local dir = vim.fs.dirname(file)
                     local cmd = require("workbench.run").command(vim.bo.filetype, file, dir, true)
@@ -22,7 +22,7 @@ return {
                       if result.code == 0 and vim.fn.executable(bin) == 1 then
                         path = bin
                       else
-                        vim.notify(result.stderr or "Ошибка сборки", vim.log.levels.ERROR)
+                        vim.notify(result.stderr or "Build failed", vim.log.levels.ERROR)
                       end
                     end
                   else

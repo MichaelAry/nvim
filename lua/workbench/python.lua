@@ -75,24 +75,24 @@ function M.select()
   local options = {}
   for _, path in ipairs(list) do options[#options + 1] = path end
   local fallback = vim.fn.executable "python3" == 1 and "python3" or "python"
-  options[#options + 1] = fallback .. " (системный)"
-  options[#options + 1] = "Указать путь вручную"
+  options[#options + 1] = fallback .. " (system)"
+  options[#options + 1] = "Enter a path manually"
   vim.ui.select(options, {
-    prompt = "Python для проекта " .. root,
+    prompt = "Python for project " .. root,
     format_item = function(item) return item end,
   }, function(choice)
     if not choice then return end
     local path
     if choice == options[#options] then
-      path = vim.fn.input("Путь к python: ", base and (base .. "/.venv/bin/python") or "")
+      path = vim.fn.input("Path to python: ", base and (base .. "/.venv/bin/python") or "")
       if vim.trim(path) == "" then return end
     else
-      path = vim.trim(choice:gsub("%s+%(системный%)$", ""))
+      path = vim.trim(choice:gsub("%s+%(system%)$", ""))
     end
     local state = load_state()
     state[root_key(root)] = path
     save_state(state)
-    vim.notify("Python окружение: " .. path, vim.log.levels.INFO, { title = "Python" })
+    vim.notify("Python environment: " .. path, vim.log.levels.INFO, { title = "Python" })
     M.restart_lsp()
   end)
 end

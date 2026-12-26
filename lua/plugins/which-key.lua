@@ -10,17 +10,17 @@ end
 
 -- Gitsigns creates these mappings on attachment, after AstroCore setup.
 local attached = {
-  ["Align"] = "Выровнять",
-  ["Align with preview"] = "С предпросмотром",
-  ["View Git blame"] = "Автор строки",
-  ["View full Git blame"] = "Подробно об авторе",
-  ["Preview Git hunk"] = "Просмотр фрагмента",
-  ["Reset Git hunk"] = "Откатить фрагмент",
-  ["Reset Git buffer"] = "Откатить файл",
-  ["Stage/Unstage Git hunk"] = "В индекс / из индекса",
-  ["Stage Git hunk"] = "В индекс",
-  ["Stage Git buffer"] = "Файл в индекс",
-  ["View Git diff"] = "Сравнить файл",
+  ["Align"] = "Align",
+  ["Align with preview"] = "With preview",
+  ["View Git blame"] = "Line author",
+  ["View full Git blame"] = "Full blame",
+  ["Preview Git hunk"] = "Preview hunk",
+  ["Reset Git hunk"] = "Reset hunk",
+  ["Reset Git buffer"] = "Reset buffer",
+  ["Stage/Unstage Git hunk"] = "Stage / unstage hunk",
+  ["Stage Git hunk"] = "Stage hunk",
+  ["Stage Git buffer"] = "Stage buffer",
+  ["View Git diff"] = "Compare file",
 }
 
 return {
@@ -32,8 +32,8 @@ return {
       end
       label(plugin, opts)
       opts.mappings.n["<Leader>?"] = {
-        function() require("snacks").picker.keymaps { title = "Сочетания клавиш" } end,
-        desc = "Найти команду",
+        function() require("snacks").picker.keymaps { title = "Keymaps" } end,
+        desc = "Find keymap",
       }
     end,
   },
@@ -55,9 +55,9 @@ return {
         title = true,
         title_pos = "left",
         footer = {
-          { " Esc ", "WhichKey" }, { "закрыть  ", "WhichKeyDesc" },
-          { "BS ", "WhichKey" }, { "назад  ", "WhichKeyDesc" },
-          { "^D/^U ", "WhichKey" }, { "листать ", "WhichKeyDesc" },
+          { " Esc ", "WhichKey" }, { "close  ", "WhichKeyDesc" },
+          { "BS ", "WhichKey" }, { "back  ", "WhichKeyDesc" },
+          { "^D/^U ", "WhichKey" }, { "scroll ", "WhichKeyDesc" },
         },
         footer_pos = "right",
         wo = { winblend = 0 },

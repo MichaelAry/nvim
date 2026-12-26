@@ -1,5 +1,5 @@
--- Профили и пользовательские настройки.
--- Профиль выбирает набор инструментов Mason и доступность необязательных функций.
+-- Profiles and user settings.
+-- A profile selects the Mason tool set and availability of optional features.
 local M = {}
 
 local presets = {

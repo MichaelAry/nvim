@@ -77,7 +77,7 @@ function M.set_favorite(root, value)
     return
   end
   save_state(state)
-  vim.notify((value and "Проект добавлен в избранное: " or "Проект убран из избранного: ") .. root, vim.log.levels.INFO, { title = "Projects" })
+  vim.notify((value and "Project added to favorites: " or "Project removed from favorites: ") .. root, vim.log.levels.INFO, { title = "Projects" })
 end
 
 function M.toggle_favorite()
@@ -91,7 +91,7 @@ function M.switch(root)
   if not root or root == "" then return end
   remember(root)
   vim.cmd("cd " .. vim.fn.fnameescape(root))
-  vim.notify("Проект: " .. root, vim.log.levels.INFO, { title = "Projects" })
+  vim.notify("Project: " .. root, vim.log.levels.INFO, { title = "Projects" })
 end
 
 function M.pick()
@@ -105,9 +105,9 @@ function M.recent()
   for _, path in ipairs(state.recent) do
     if not vim.tbl_contains(values, path) then values[#values + 1] = path end
   end
-  if #values == 0 then return vim.notify("Нет недавних проектов", vim.log.levels.INFO) end
+  if #values == 0 then return vim.notify("No recent projects", vim.log.levels.INFO) end
   vim.ui.select(values, {
-    prompt = "Выберите проект",
+    prompt = "Select a project",
     format_item = function(item)
       return (M.is_favorite(item) and "★ " or "  ") .. item
     end,
@@ -119,9 +119,9 @@ end
 function M.save_session()
   local root = vim.uv.cwd()
   local ok, resession = pcall(require, "resession")
-  if not ok then return vim.notify("resession недоступен", vim.log.levels.WARN) end
+  if not ok then return vim.notify("resession is unavailable", vim.log.levels.WARN) end
   resession.save(root, { dir = "dirsession" })
-  vim.notify("Сессия проекта сохранена: " .. root, vim.log.levels.INFO, { title = "Projects" })
+  vim.notify("Project session saved: " .. root, vim.log.levels.INFO, { title = "Projects" })
 end
 
 function M.close()
@@ -135,15 +135,15 @@ function M.info()
   if result.code == 0 then branch = vim.trim(result.stdout or "") end
   local project = require("workbench.build").detect(root)
   local lines = {
-    "Проект: " .. root,
-    "Избранное: " .. (M.is_favorite(root) and "да" or "нет"),
+    "Project: " .. root,
+    "Favorite: " .. (M.is_favorite(root) and "yes" or "no"),
   }
-  if branch ~= "" then lines[#lines + 1] = "Git-ветка: " .. branch end
+  if branch ~= "" then lines[#lines + 1] = "Git branch: " .. branch end
   if project then
-    lines[#lines + 1] = "Тип: " .. project.name .. " (" .. project.kind .. ")"
-    lines[#lines + 1] = "Действия: " .. table.concat(require("workbench.build").actions(project), ", ")
+    lines[#lines + 1] = "Type: " .. project.name .. " (" .. project.kind .. ")"
+    lines[#lines + 1] = "Actions: " .. table.concat(require("workbench.build").actions(project), ", ")
   else
-    lines[#lines + 1] = "Тип: не распознан (доступен запуск текущего файла)"
+    lines[#lines + 1] = "Type: not detected (running the current file is still available)"
   end
   return table.concat(lines, "\n")
 end
@@ -151,7 +151,7 @@ end
 function M.terminal()
   local root = M.root()
   local ok, terminal = pcall(require, "toggleterm.terminal")
-  if not ok then return vim.notify("ToggleTerm недоступен", vim.log.levels.WARN) end
+  if not ok then return vim.notify("ToggleTerm is unavailable", vim.log.levels.WARN) end
   terminal.Terminal:new({ dir = root, direction = "float", hidden = true }):toggle()
 end
 

@@ -93,7 +93,7 @@ function M.command(ft, file, dir, build, opts)
 end
 
 local function input_args()
-  local value = vim.fn.input "Аргументы: "
+  local value = vim.fn.input "Arguments: "
   if value == "" then return nil end
   return vim.split(vim.trim(value), "%s+", { trimempty = true })
 end
@@ -162,16 +162,16 @@ function M.stop()
   for _, task in ipairs(overseer.list_tasks {}) do
     if task:is_running() or task:is_pending() then running[#running + 1] = task end
   end
-  if #running == 0 then return vim.notify("Нет запущенных задач", vim.log.levels.INFO) end
+  if #running == 0 then return vim.notify("No running tasks", vim.log.levels.INFO) end
   for _, task in ipairs(running) do task:stop() end
-  vim.notify("Остановлено задач: " .. #running, vim.log.levels.INFO)
+  vim.notify("Stopped tasks: " .. #running, vim.log.levels.INFO)
 end
 
 function M.restart_last()
   local ok, overseer = pcall(require, "overseer")
   if not ok then return warn "Overseer is not available" end
   local tasks = overseer.list_tasks {}
-  if #tasks == 0 then return vim.notify("Нет задач для повтора", vim.log.levels.INFO) end
+  if #tasks == 0 then return vim.notify("No tasks to restart", vim.log.levels.INFO) end
   overseer.run_action(tasks[1], "restart")
 end
 
@@ -179,7 +179,7 @@ function M.show_output()
   local ok, overseer = pcall(require, "overseer")
   if not ok then return warn "Overseer is not available" end
   local tasks = overseer.list_tasks {}
-  if #tasks == 0 then return vim.notify("Нет задач", vim.log.levels.INFO) end
+  if #tasks == 0 then return vim.notify("No tasks", vim.log.levels.INFO) end
   tasks[1]:open_output "horizontal"
 end
 
@@ -200,36 +200,36 @@ function M.select_env()
   local root = require("workbench.projects").root()
   local files = vim.fn.globpath(root, ".env*", false, true)
   table.sort(files)
-  local choices = { "Без дополнительных переменных" }
+  local choices = { "No additional environment variables" }
   for _, path in ipairs(files) do choices[#choices + 1] = path end
   vim.ui.select(choices, {
-    prompt = "Файл окружения",
+    prompt = "Environment file",
     format_item = function(item) return item == choices[1] and item or vim.fs.basename(item) end,
   }, function(choice)
     if not choice then return end
     if choice == choices[1] then
       M._env = {}
-      return vim.notify("Дополнительные переменные окружения отключены", vim.log.levels.INFO)
+      return vim.notify("Additional environment variables disabled", vim.log.levels.INFO)
     end
     M._env = M.parse_env(choice)
-    vim.notify("Окружение: " .. vim.fs.basename(choice) .. " (" .. vim.tbl_count(M._env) .. " переменных)", vim.log.levels.INFO)
+    vim.notify("Environment: " .. vim.fs.basename(choice) .. " (" .. vim.tbl_count(M._env) .. " variables)", vim.log.levels.INFO)
   end)
 end
 
 function M.select_input()
   local root = require("workbench.projects").root()
-  local value = vim.fn.input("Файл стандартного ввода: ", (M._stdin or (root .. "/")), "file")
+  local value = vim.fn.input("Standard input file: ", (M._stdin or (root .. "/")), "file")
   if vim.trim(value) == "" then
     M._stdin = nil
-    return vim.notify("Стандартный ввод отключён", vim.log.levels.INFO)
+    return vim.notify("Standard input disabled", vim.log.levels.INFO)
   end
   M._stdin = vim.fn.fnamemodify(value, ":p")
-  vim.notify("Стандартный ввод: " .. M._stdin, vim.log.levels.INFO)
+  vim.notify("Standard input: " .. M._stdin, vim.log.levels.INFO)
 end
 
 function M.info()
   local tasks = require("overseer").list_tasks {}
-  if #tasks == 0 then return "Задач пока нет" end
+  if #tasks == 0 then return "No tasks yet" end
   local task = tasks[1]
   return string.format("%s · %s · %s", task.name, task.status or "?", task.cwd or "")
 end

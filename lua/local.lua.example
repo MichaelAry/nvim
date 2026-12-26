@@ -1,5 +1,5 @@
--- Пример локальных настроек. Скопируйте в lua/local.lua и измените нужные поля.
--- Файл lua/local.lua исключён из Git.
+-- Example local overrides. Copy to lua/local.lua and adjust as needed.
+-- The lua/local.lua file is excluded from Git.
 return {
   profile = "full", -- minimal | web | systems | backend | full
   ui = {

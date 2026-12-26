@@ -9,14 +9,14 @@ function M.worktrees()
   local projects = require "workbench.projects"
   local root = projects.root()
   local output = git_cmd({ "worktree", "list", "--porcelain" }, root)
-  if not output then return vim.notify("Не удалось получить список worktree", vim.log.levels.WARN) end
+  if not output then return vim.notify("Failed to list worktrees", vim.log.levels.WARN) end
   local paths = {}
   for line in output:gmatch "[^\n]+" do
     local path = line:match "^worktree (.+)$"
     if path then paths[#paths + 1] = path end
   end
-  if #paths == 0 then return vim.notify("Worktree не найдены", vim.log.levels.INFO) end
-  vim.ui.select(paths, { prompt = "Перейти в worktree" }, function(choice)
+  if #paths == 0 then return vim.notify("No worktrees found", vim.log.levels.INFO) end
+  vim.ui.select(paths, { prompt = "Switch to worktree" }, function(choice)
     if choice then projects.switch(choice) end
   end)
 end
@@ -25,25 +25,25 @@ function M.worktree_add()
   local projects = require "workbench.projects"
   local root = projects.root()
   local default = vim.fs.dirname(root) .. "/" .. vim.fs.basename(root) .. "-wt"
-  local path = vim.fn.input("Путь нового worktree: ", default)
+  local path = vim.fn.input("New worktree path: ", default)
   if vim.trim(path) == "" then return end
   path = vim.fn.fnamemodify(path, ":p"):gsub("/$", "")
-  local branch = vim.fn.input("Ветка (новая или существующая): ")
+  local branch = vim.fn.input("Branch (new or existing): ")
   if vim.trim(branch) == "" then return end
   local exists = git_cmd({ "rev-parse", "--verify", branch }, root)
   local args = exists and { "worktree", "add", path, branch } or { "worktree", "add", "-b", branch, path }
   local result = vim.system(vim.list_extend({ "git", "-C", root }, args), { text = true }):wait()
   if result.code ~= 0 then
-    return vim.notify(result.stderr or "Не удалось создать worktree", vim.log.levels.ERROR)
+    return vim.notify(result.stderr or "Failed to create worktree", vim.log.levels.ERROR)
   end
-  vim.notify("Worktree создан: " .. path, vim.log.levels.INFO)
+  vim.notify("Worktree created: " .. path, vim.log.levels.INFO)
   projects.switch(path)
 end
 
 function M.compare()
   local projects = require "workbench.projects"
   local root = projects.root()
-  local branch = vim.fn.input("Сравнить с веткой: ", "main")
+  local branch = vim.fn.input("Compare with branch: ", "main")
   if vim.trim(branch) == "" then return end
   vim.cmd("DiffviewOpen HEAD..." .. vim.fn.fnameescape(branch))
 end
@@ -52,7 +52,7 @@ function M.line_history()
   local projects = require "workbench.projects"
   local root = projects.root()
   local file = vim.api.nvim_buf_get_name(0)
-  if file == "" then return vim.notify("Файл не сохранён", vim.log.levels.WARN) end
+  if file == "" then return vim.notify("File is not saved", vim.log.levels.WARN) end
   local mode = vim.fn.mode()
   local first, last
   if mode:match "[vV\22]" then
@@ -67,10 +67,10 @@ function M.line_history()
     { text = true }
   ):wait()
   if result.code ~= 0 then
-    return vim.notify(result.stderr or "Не удалось получить историю строки", vim.log.levels.WARN)
+    return vim.notify(result.stderr or "Failed to get line history", vim.log.levels.WARN)
   end
   local lines = vim.split(result.stdout or "", "\n", { trimempty = true })
-  if #lines == 0 then return vim.notify("История не найдена", vim.log.levels.INFO) end
+  if #lines == 0 then return vim.notify("No history found", vim.log.levels.INFO) end
   vim.cmd "new"
   vim.bo.buftype = "nofile"
   vim.bo.bufhidden = "wipe"

@@ -9,23 +9,23 @@ return {
       dash.preset.header = "N E O V I M"
       local get_icon = require("astroui").get_icon
       dash.preset.keys = {
-        { key = "n", action = "<Leader>n", icon = get_icon("FileNew", 0, true), desc = "Новый файл        " },
-        { key = "f", action = "<Leader>ff", icon = get_icon("Search", 0, true), desc = "Найти файл        " },
-        { key = "o", action = "<Leader>fo", icon = get_icon("DefaultFile", 0, true), desc = "Недавние файлы    " },
-        { key = "w", action = "<Leader>fw", icon = get_icon("WordFile", 0, true), desc = "Поиск текста      " },
-        { key = "'", action = "<Leader>f'", icon = get_icon("Bookmarks", 0, true), desc = "Метки             " },
-        { key = "s", action = "<Leader>Sl", icon = get_icon("Refresh", 0, true), desc = "Последняя сессия  " },
-        { key = "p", action = "<Leader>Pp", icon = get_icon("FolderOpen", 0, true), desc = "Проекты           " },
+        { key = "n", action = "<Leader>n", icon = get_icon("FileNew", 0, true), desc = "New file          " },
+        { key = "f", action = "<Leader>ff", icon = get_icon("Search", 0, true), desc = "Find file         " },
+        { key = "o", action = "<Leader>fo", icon = get_icon("DefaultFile", 0, true), desc = "Recent files      " },
+        { key = "w", action = "<Leader>fw", icon = get_icon("WordFile", 0, true), desc = "Search text       " },
+        { key = "'", action = "<Leader>f'", icon = get_icon("Bookmarks", 0, true), desc = "Bookmarks         " },
+        { key = "s", action = "<Leader>Sl", icon = get_icon("Refresh", 0, true), desc = "Last session      " },
+        { key = "p", action = "<Leader>Pp", icon = get_icon("FolderOpen", 0, true), desc = "Projects          " },
         { key = "g", action = "<Leader>gg", icon = get_icon("Git", 0, true), desc = "LazyGit           " },
-        { key = "c", action = "ConfigHealth", icon = get_icon("ActiveLSP", 0, true), desc = "Проверка конфига  " },
-        { key = "q", action = "<Cmd>confirm qall<CR>", icon = get_icon("BufferClose", 0, true), desc = "Выход             " },
+        { key = "c", action = "ConfigHealth", icon = get_icon("ActiveLSP", 0, true), desc = "Config health     " },
+        { key = "q", action = "<Cmd>confirm qall<CR>", icon = get_icon("BufferClose", 0, true), desc = "Quit              " },
       }
       dash.sections = {
         { section = "header", padding = 1 },
         { section = "keys", padding = 1 },
         {
           section = "projects",
-          title = "Проекты",
+          title = "Projects",
           padding = 1,
           limit = 4,
           enabled = function() return vim.o.lines >= 28 end,
@@ -33,7 +33,7 @@ return {
         {
           section = "recent_files",
           cwd = true,
-          title = "Недавние файлы",
+          title = "Recent files",
           limit = 4,
           padding = 1,
           enabled = function() return vim.o.lines >= 24 end,

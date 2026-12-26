@@ -324,15 +324,15 @@ function M.start(action, opts)
     if action == "run" or action == "build" or action == "check" then
       return require("workbench.run").run_file { build = action == "build" or action == "check" }
     end
-    return vim.notify("Не найден проект или файл для запуска", vim.log.levels.WARN)
+    return vim.notify("No project or file found to run", vim.log.levels.WARN)
   end
   local cmd = project.actions[action]
   if not cmd then
-    local names = { run = "запуск", build = "сборка", check = "проверка", test = "тесты", clean = "очистка", clippy = "clippy", asan = "ASan/UBSan" }
-    return vim.notify("Для проекта " .. project.name .. " не настроено действие: " .. (names[action] or action), vim.log.levels.WARN)
+    local names = { run = "run", build = "build", check = "check", test = "test", clean = "clean", clippy = "clippy", asan = "ASan/UBSan" }
+    return vim.notify("Action is not configured for project " .. project.name .. ": " .. (names[action] or action), vim.log.levels.WARN)
   end
   if type(cmd) == "table" and vim.fn.executable(cmd[1]) == 0 then
-    return vim.notify("Не найдена команда: " .. cmd[1], vim.log.levels.WARN)
+    return vim.notify("Command not found: " .. cmd[1], vim.log.levels.WARN)
   end
   local root = opts.dir or project.root
   if opts.args and #opts.args > 0 then
@@ -357,7 +357,7 @@ function M.clippy() M.start "clippy" end
 
 function M.run_with_args()
   local project = M.detect()
-  local value = vim.fn.input "Аргументы: "
+  local value = vim.fn.input "Arguments: "
   local args = value ~= "" and vim.split(vim.trim(value), "%s+", { trimempty = true }) or {}
   if project and project.actions.run then
     return M.start("run", { args = args })
@@ -367,9 +367,9 @@ end
 
 function M.describe(dir)
   local project = M.detect(dir)
-  if not project then return "Проект не распознан; доступен запуск текущего файла." end
+  if not project then return "Project not detected; running the current file is still available." end
   local actions = table.concat(M.actions(project), ", ")
-  return string.format("Проект: %s (%s)\nКаталог: %s\nДействия: %s", project.name, project.kind, project.root, actions)
+  return string.format("Project: %s (%s)\nDirectory: %s\nActions: %s", project.name, project.kind, project.root, actions)
 end
 
 function M.setup()

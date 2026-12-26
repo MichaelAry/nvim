@@ -88,14 +88,14 @@ function M.restore(path)
   if not path then
     if #files == 0 then return vim.notify("No configuration backups found", vim.log.levels.WARN) end
     vim.ui.select(files, {
-      prompt = "Выберите архив конфигурации",
+      prompt = "Select a configuration archive",
       format_item = function(item) return vim.fs.basename(item) end,
     }, function(choice)
       if choice then M.restore(choice) end
     end)
     return
   end
-  if vim.fn.confirm("Восстановить конфигурацию из " .. vim.fs.basename(path) .. "?", "&Да\n&Нет", 2) ~= 1 then return end
+  if vim.fn.confirm("Restore configuration from " .. vim.fs.basename(path) .. "?", "&Yes\n&No", 2) ~= 1 then return end
   local safety = M.create { prefix = "prerestore", force = true }
   if not safety then return end
   local result = vim.system({ "tar", "-xzf", path, "-C", vim.fn.stdpath "config" }, { text = true }):wait()
@@ -103,7 +103,7 @@ function M.restore(path)
     return vim.notify(result.stderr or "Restore failed", vim.log.levels.ERROR, { title = "ConfigRestore" })
   end
   vim.notify(
-    "Конфигурация восстановлена. Перезапустите Neovim и при необходимости выполните :Lazy restore.",
+    "Configuration restored. Restart Neovim and run :Lazy restore if needed.",
     vim.log.levels.INFO,
     { title = "ConfigRestore" }
   )
@@ -114,7 +114,7 @@ function M.setup()
   vim.api.nvim_create_user_command("ConfigBackups", function()
     local files = M.list()
     if #files == 0 then return vim.notify("No configuration backups found", vim.log.levels.INFO) end
-    local lines = { "# Резервные копии конфигурации", "", "Каталог: `" .. backup_dir() .. "`", "" }
+    local lines = { "# Configuration backups", "", "Directory: `" .. backup_dir() .. "`", "" }
     for _, file in ipairs(files) do
       table.insert(lines, "- `" .. vim.fs.basename(file) .. "` — " .. os.date("%Y-%m-%d %H:%M:%S", vim.fn.getftime(file)))
     end

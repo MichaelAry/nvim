@@ -11,9 +11,9 @@ local function check(label, ok, detail)
 end
 
 local function version_line(cmd, label)
-  if not executable(cmd) then return check(label, false, "не найдено") end
+  if not executable(cmd) then return check(label, false, "not found") end
   local result = vim.system({ cmd, "--version" }, { text = true }):wait()
-  local line = result.code == 0 and (result.stdout or ""):match "[^\r\n]+" or "установлено"
+  local line = result.code == 0 and (result.stdout or ""):match "[^\r\n]+" or "installed"
   return check(label, true, line)
 end
 
@@ -27,18 +27,18 @@ function M.items()
   local items = {}
 
   items[#items + 1] = {
-    title = "Ядро",
+    title = "Core",
     entries = {
-      check("Neovim", vim.fn.has "nvim-0.12" == 1, vim.version and tostring(vim.version()) or "версия неизвестна"),
-      check("Профиль", true, cfg.profile),
-      check("Каталог конфигурации", true, vim.fn.stdpath "config"),
-      check("Git", executable "git", executable "git" and "доступен" or "не найден"),
-      check("curl", executable "curl", executable "curl" and "доступен" or "не найден"),
-      check("tar", executable "tar", executable "tar" and "доступен" or "не найден"),
-      check("Компилятор C", executable "cc" or executable "gcc" or executable "clang", "cc/gcc/clang"),
-      check("ripgrep", executable "rg", executable "rg" and "доступен" or "не найден"),
-      check("Node.js", executable "node", executable "node" and "доступен" or "не найден"),
-      check("npm", executable "npm", executable "npm" and "доступен" or "не найден"),
+      check("Neovim", vim.fn.has "nvim-0.12" == 1, vim.version and tostring(vim.version()) or "unknown version"),
+      check("Profile", true, cfg.profile),
+      check("Config directory", true, vim.fn.stdpath "config"),
+      check("Git", executable "git", executable "git" and "available" or "not found"),
+      check("curl", executable "curl", executable "curl" and "available" or "not found"),
+      check("tar", executable "tar", executable "tar" and "available" or "not found"),
+      check("C compiler", executable "cc" or executable "gcc" or executable "clang", "cc/gcc/clang"),
+      check("ripgrep", executable "rg", executable "rg" and "available" or "not found"),
+      check("Node.js", executable "node", executable "node" and "available" or "not found"),
+      check("npm", executable "npm", executable "npm" and "available" or "not found"),
       check("Python", executable "python3" or executable "python", executable "python3" and "python3" or "python"),
     },
   }
@@ -51,12 +51,12 @@ function M.items()
   languages[#languages + 1] = check("Java", executable "javac" and executable "java", "javac/java")
   languages[#languages + 1] = check("C# / .NET", executable "dotnet", "dotnet")
   languages[#languages + 1] = check("LaTeX (pdflatex)", executable "pdflatex", "pdflatex")
-  languages[#languages + 1] = check("SQL клиенты", executable "sqlite3" or executable "psql" or executable "mysql", "sqlite3/psql/mysql")
-  items[#items + 1] = { title = "Языки и компиляторы", entries = languages }
+  languages[#languages + 1] = check("SQL clients", executable "sqlite3" or executable "psql" or executable "mysql", "sqlite3/psql/mysql")
+  items[#items + 1] = { title = "Languages and compilers", entries = languages }
 
   local sdk = vim.fn.stdpath "data" .. "/sdk"
   items[#items + 1] = {
-    title = "Локальные SDK",
+    title = "Local SDKs",
     entries = {
       sdk_check("SDK bin", sdk .. "/bin"),
       sdk_check("Node SDK", sdk .. "/node/node_modules/.bin"),
@@ -64,28 +64,28 @@ function M.items()
       sdk_check(".NET SDK", sdk .. "/dotnet/dotnet"),
       sdk_check("JDT LS", sdk .. "/jdtls/bin/jdtls"),
       sdk_check("LaTeX libcrypt", sdk .. "/latexindent/lib/libcrypt.so.1"),
-      check("Локальный JDT LS", toolchains.local_jdtls),
+      check("Local JDT LS", toolchains.local_jdtls),
     },
   }
 
   local features = {}
   for _, name in ipairs { "debugging", "testing", "http", "database", "markdown", "latex", "rust" } do
-    features[#features + 1] = check(name, cfg.features[name] == true, cfg.features[name] and "включено" or "выключено")
+    features[#features + 1] = check(name, cfg.features[name] == true, cfg.features[name] and "enabled" or "disabled")
   end
   for _, name in ipairs { "rainbow_delimiters", "smooth_scroll", "current_scope", "auto_resize_windows" } do
-    features[#features + 1] = check("UI: " .. name, cfg.ui[name] == true, cfg.ui[name] and "включено" or "выключено")
+    features[#features + 1] = check("UI: " .. name, cfg.ui[name] == true, cfg.ui[name] and "enabled" or "disabled")
   end
-  features[#features + 1] = check("Discord presence", cfg.features.discord == true, cfg.features.discord and "включено" or "выключено")
-  items[#items + 1] = { title = "Возможности", entries = features }
+  features[#features + 1] = check("Discord presence", cfg.features.discord == true, cfg.features.discord and "enabled" or "disabled")
+  items[#items + 1] = { title = "Features", entries = features }
 
-  local backups = require "workbench.backup".list()
+  local backups = require("workbench.backup").list()
   items[#items + 1] = {
-    title = "Обслуживание",
+    title = "Maintenance",
     entries = {
-      check("Резервные копии", #backups > 0, #backups .. " архив(ов)"),
-      check("KEYMAPS.md", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/KEYMAPS.md") ~= nil, "справочник клавиш"),
-      check("lazy-lock.json", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/lazy-lock.json") ~= nil, "зафиксированные версии"),
-      check("Локальные настройки", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/lua/local.lua") ~= nil, "lua/local.lua"),
+      check("Backups", #backups > 0, #backups .. " archive(s)"),
+      check("KEYMAPS.md", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/KEYMAPS.md") ~= nil, "keymap reference"),
+      check("lazy-lock.json", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/lazy-lock.json") ~= nil, "pinned plugin versions"),
+      check("Local settings", vim.uv.fs_stat(vim.fn.stdpath "config" .. "/lua/local.lua") ~= nil, "lua/local.lua"),
     },
   }
 
@@ -95,10 +95,10 @@ end
 function M.lines()
   local cfg = require "config"
   local lines = {
-    "# Проверка конфигурации Neovim",
+    "# Neovim configuration health check",
     "",
-    "Профиль: `" .. cfg.profile .. "`",
-    "Дата: " .. os.date "%Y-%m-%d %H:%M:%S",
+    "Profile: `" .. cfg.profile .. "`",
+    "Date: " .. os.date "%Y-%m-%d %H:%M:%S",
     "",
   }
   local missing = 0
@@ -113,7 +113,7 @@ function M.lines()
     end
     lines[#lines + 1] = ""
   end
-  lines[#lines + 1] = missing == 0 and "**Все проверки пройдены.**" or ("**Предупреждений:** " .. missing)
+  lines[#lines + 1] = missing == 0 and "**All checks passed.**" or ("**Warnings:** " .. missing)
   return lines
 end
 
@@ -131,7 +131,7 @@ function M.open()
     vim.bo.modifiable = true
     vim.api.nvim_buf_set_lines(0, 0, -1, false, M.lines())
     vim.bo.modifiable = false
-  end, { buffer = 0, silent = true, desc = "Обновить проверку" })
+  end, { buffer = 0, silent = true, desc = "Refresh health check" })
 end
 
 function M.setup()
@@ -139,7 +139,7 @@ function M.setup()
   vim.api.nvim_create_user_command("ConfigInfo", function()
     vim.notify(
       string.format(
-        "Neovim %s · профиль %s · конфиг %s",
+        "Neovim %s · profile %s · config %s",
         tostring(vim.version and vim.version() or vim.fn.execute "version"),
         require("config").profile,
         vim.fn.stdpath "config"

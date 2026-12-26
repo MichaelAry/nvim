@@ -50,8 +50,8 @@ function M.setup_dial()
   }
   local map = require "dial.map"
   local function set(mode)
-    vim.keymap.set(mode, "<C-a>", function() map.manipulate("increment", mode == "x" and "visual" or "normal") end, { desc = "Увеличить значение" })
-    vim.keymap.set(mode, "<C-x>", function() map.manipulate("decrement", mode == "x" and "visual" or "normal") end, { desc = "Уменьшить значение" })
+    vim.keymap.set(mode, "<C-a>", function() map.manipulate("increment", mode == "x" and "visual" or "normal") end, { desc = "Increment value" })
+    vim.keymap.set(mode, "<C-x>", function() map.manipulate("decrement", mode == "x" and "visual" or "normal") end, { desc = "Decrement value" })
   end
   set "n"
   set "x"
@@ -82,18 +82,18 @@ function M.setup_textcase()
       { "n", "x" },
       "<Leader>v" .. key,
       function() apply_case(spec[1]) end,
-      { desc = "Регистр: " .. spec[2] }
+      { desc = "Text case: " .. spec[2] }
     )
   end
-  vim.keymap.set("n", "<Leader>v", "<Nop>", { desc = "Регистр текста", silent = true })
-  vim.keymap.set("x", "<Leader>v", "<Nop>", { desc = "Регистр текста", silent = true })
+  vim.keymap.set("n", "<Leader>v", "<Nop>", { desc = "Text case", silent = true })
+  vim.keymap.set("x", "<Leader>v", "<Nop>", { desc = "Text case", silent = true })
 end
 
 function M.setup()
-  vim.keymap.set("n", "<M-d>", function() M.duplicate "down" end, { desc = "Дублировать строку вниз" })
-  vim.keymap.set("n", "<M-S-d>", function() M.duplicate "up" end, { desc = "Дублировать строку вверх" })
-  vim.keymap.set("x", "<M-d>", function() M.duplicate "down" end, { desc = "Дублировать выделение вниз" })
-  vim.keymap.set("x", "<M-S-d>", function() M.duplicate "up" end, { desc = "Дублировать выделение вверх" })
+  vim.keymap.set("n", "<M-d>", function() M.duplicate "down" end, { desc = "Duplicate line down" })
+  vim.keymap.set("n", "<M-S-d>", function() M.duplicate "up" end, { desc = "Duplicate line up" })
+  vim.keymap.set("x", "<M-d>", function() M.duplicate "down" end, { desc = "Duplicate selection down" })
+  vim.keymap.set("x", "<M-S-d>", function() M.duplicate "up" end, { desc = "Duplicate selection up" })
   M.setup_dial()
   M.setup_textcase()
 end

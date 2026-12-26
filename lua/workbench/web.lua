@@ -31,18 +31,18 @@ function M.start(opts)
   elseif vim.fn.executable "python3" == 1 then
     job = vim.fn.jobstart({ "python3", "-m", "http.server", tostring(port), "--directory", root }, { detach = false })
   else
-    return vim.notify("Не найдены live-server или python3 для предпросмотра", vim.log.levels.WARN)
+    return vim.notify("Neither live-server nor python3 was found for preview", vim.log.levels.WARN)
   end
-  if job <= 0 then return vim.notify("Не удалось запустить сервер предпросмотра", vim.log.levels.ERROR) end
+  if job <= 0 then return vim.notify("Failed to start preview server", vim.log.levels.ERROR) end
   vim.defer_fn(function()
     open_url("http://127.0.0.1:" .. port)
-    vim.notify("Предпросмотр: http://127.0.0.1:" .. port .. " (" .. root .. ")", vim.log.levels.INFO)
+    vim.notify("Preview: http://127.0.0.1:" .. port .. " (" .. root .. ")", vim.log.levels.INFO)
   end, 600)
 end
 
 function M.stop()
   stop()
-  vim.notify("Сервер предпросмотра остановлен", vim.log.levels.INFO)
+  vim.notify("Preview server stopped", vim.log.levels.INFO)
 end
 
 function M.setup()

@@ -1,19 +1,19 @@
 -- Collect keymaps from the current Neovim session into KEYMAPS.generated.md.
 -- Usage: nvim --headless -u init.lua -c "luafile scripts/generate-keymaps.lua" -c "qa!"
 local modes = {
-  n = "Обычный",
-  x = "Визуальный",
-  s = "Выделение",
-  o = "Оператор",
-  i = "Вставка",
-  c = "Командная строка",
-  t = "Терминал",
+  n = "Normal",
+  x = "Visual",
+  s = "Select",
+  o = "Operator",
+  i = "Insert",
+  c = "Command-line",
+  t = "Terminal",
 }
 
 local lines = {
-  "# Сгенерированный список сочетаний клавиш",
+  "# Generated keymap reference",
   "",
-  "> Файл создан автоматически из активной сессии Neovim. Не редактируйте вручную.",
+  "> This file is generated automatically from the active Neovim session. Do not edit manually.",
   "",
 }
 
@@ -25,7 +25,7 @@ for _, mode in ipairs { "n", "x", "s", "o", "i", "c", "t" } do
   table.sort(maps, function(a, b) return a.lhs < b.lhs end)
   lines[#lines + 1] = "## " .. (modes[mode] or mode) .. " (`" .. mode .. "`)"
   lines[#lines + 1] = ""
-  lines[#lines + 1] = "| Клавиши | Описание |"
+  lines[#lines + 1] = "| Keys | Description |"
   lines[#lines + 1] = "| --- | --- |"
   for _, map in ipairs(maps) do
     local lhs = map.lhs:gsub("%s+$", " ")

@@ -58,7 +58,7 @@ return {
     },
     config = function(_, opts)
       require("oil").setup(opts)
-      vim.keymap.set("n", "-", function() require("oil").open() end, { desc = "Открыть каталог в Oil" })
+      vim.keymap.set("n", "-", function() require("oil").open() end, { desc = "Open directory in Oil" })
     end,
   },
   {
@@ -98,15 +98,15 @@ return {
       local map = vim.keymap.set
       map({ "n", "x" }, "<Leader>le", function() return require("refactoring").extract_func() end, {
         expr = true,
-        desc = "Извлечь функцию",
+        desc = "Extract function",
       })
       map({ "n", "x" }, "<Leader>lv", function() return require("refactoring").extract_var() end, {
         expr = true,
-        desc = "Извлечь переменную",
+        desc = "Extract variable",
       })
       map({ "n", "x" }, "<Leader>ln", function() return require("refactoring").inline_var() end, {
         expr = true,
-        desc = "Встроить переменную",
+        desc = "Inline variable",
       })
     end,
   },
