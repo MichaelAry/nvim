@@ -1,33 +1,32 @@
+-- Keep AstroNvim's LuaSnip, DAP and lazydev providers and snippet navigation.
 return {
-	{
-		"Saghen/blink.cmp",
-		version = "*",
-		dependencies = {
-			"L3MON4D3/LuaSnip",
-			"rafamadriz/friendly-snippets",
-		},
-		opts = {
-			keymap = {
-				preset = "enter",
-				["<Tab>"] = { "snippet_forward", "fallback" },
-				["<S-Tab>"] = { "snippet_backward", "fallback" },
-				["<C-space>"] = { "show", "hide" },
-			},
-			appearance = {
-				nerd_font_variant = "mono",
-			},
-			snippets = {
-				preset = "luasnip",
-			},
-			sources = {
-				default = { "lsp", "path", "buffer" }, -- было "npm" убрали
-				per_filetype = {
-					javascript = { "lsp", "path", "buffer" },
-					typescript = { "lsp", "path", "buffer" },
-					tsx = { "lsp", "path", "buffer" },
-					jsx = { "lsp", "path", "buffer" },
-				},
-			},
-		},
-	},
+  "saghen/blink.cmp",
+  opts = {
+    keymap = {
+      ["<C-y>"] = { "select_and_accept", "fallback" },
+      ["<C-e>"] = { "cancel", "fallback" },
+    },
+    completion = {
+      list = { selection = { preselect = false, auto_insert = false } },
+      menu = {
+        border = "rounded",
+        max_height = 10,
+        draw = {
+          columns = { { "kind_icon" }, { "label", "label_description", gap = 1 }, { "source_name" } },
+        },
+      },
+      documentation = {
+        auto_show = true,
+        auto_show_delay_ms = 180,
+        window = { border = "rounded", max_width = 80, max_height = 18 },
+      },
+    },
+    sources = {
+      providers = {
+        lsp = { score_offset = 5 },
+        buffer = { min_keyword_length = 3, max_items = 6 },
+      },
+    },
+    cmdline = { completion = { menu = { auto_show = function() return vim.fn.getcmdtype() == ":" end } } },
+  },
 }
