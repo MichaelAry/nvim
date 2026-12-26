@@ -13,32 +13,7 @@ function M.restore()
   if not ok then vim.notify(err, vim.log.levels.WARN) end
 end
 
-local last
-function M.backup()
-  local dir = vim.fn.stdpath "state" .. "/config-backups"
-  vim.fn.mkdir(dir, "p", 448)
-  local file = dir .. "/" .. os.date "%Y%m%d-%H%M%S" .. ".tar.gz"
-  -- Sync also triggers an update event.
-  if last == file then return end
-  local cmd = { "tar", "-czf", file, "-C", vim.fn.stdpath "config" }
-  for _, name in ipairs {
-    "init.lua",
-    "lua",
-    "lazy-lock.json",
-    "after",
-    "colors",
-    "snippets",
-    ".luarc.json",
-    ".stylua.toml",
-    ".neoconf.json",
-    "README.md",
-  } do
-    if vim.uv.fs_stat(vim.fn.stdpath "config" .. "/" .. name) then table.insert(cmd, name) end
-  end
-  local result = vim.system(cmd, { text = true }):wait()
-  if result.code ~= 0 then return vim.notify(result.stderr, vim.log.levels.ERROR) end
-  last = file
-  vim.notify("Config saved to " .. file)
-end
+-- Kept for backwards compatibility; implementation lives in workbench.backup.
+function M.backup() return require("workbench.backup").create() end
 
 return M

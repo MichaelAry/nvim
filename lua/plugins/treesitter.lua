@@ -1,6 +1,115 @@
+local profile_parsers = {
+  minimal = {
+    "bash",
+    "c",
+    "lua",
+    "markdown",
+    "markdown_inline",
+    "python",
+    "query",
+    "vim",
+    "vimdoc",
+    "regex",
+    "json",
+    "yaml",
+    "toml",
+    "git_config",
+    "gitattributes",
+    "diff",
+    "gitcommit",
+    "gitignore",
+    "printf",
+  },
+  web = {
+    "bash",
+    "lua",
+    "markdown",
+    "markdown_inline",
+    "python",
+    "query",
+    "vim",
+    "vimdoc",
+    "regex",
+    "json",
+    "yaml",
+    "toml",
+    "git_config",
+    "gitattributes",
+    "diff",
+    "gitcommit",
+    "gitignore",
+    "printf",
+    "html",
+    "css",
+    "javascript",
+    "jsdoc",
+    "typescript",
+    "tsx",
+    "xml",
+    "dockerfile",
+  },
+  systems = {
+    "bash",
+    "c",
+    "cpp",
+    "go",
+    "gomod",
+    "gosum",
+    "lua",
+    "markdown",
+    "markdown_inline",
+    "python",
+    "query",
+    "rust",
+    "vim",
+    "vimdoc",
+    "regex",
+    "json",
+    "yaml",
+    "toml",
+    "git_config",
+    "gitattributes",
+    "diff",
+    "gitcommit",
+    "gitignore",
+    "printf",
+    "make",
+    "cmake",
+  },
+  backend = {
+    "bash",
+    "c_sharp",
+    "dockerfile",
+    "go",
+    "gomod",
+    "gosum",
+    "java",
+    "json",
+    "lua",
+    "markdown",
+    "markdown_inline",
+    "python",
+    "query",
+    "sql",
+    "toml",
+    "vim",
+    "vimdoc",
+    "yaml",
+    "regex",
+    "git_config",
+    "gitattributes",
+    "diff",
+    "gitcommit",
+    "gitignore",
+    "printf",
+  },
+}
+
 return {
   "AstroNvim/astrocore",
   opts = function(_, opts)
+    local cfg = require "config"
+    local languages = require "languages"
     -- Extend the built-in parsers without scheduling duplicate downloads.
     local ts = opts.treesitter
     ts.ensure_installed = require("astrocore").list_insert_unique(ts.ensure_installed, {
@@ -46,5 +155,16 @@ return {
       "gitcommit",
       "gitignore",
     })
+    ts.ensure_installed = require("astrocore").list_insert_unique(ts.ensure_installed, languages.parsers())
+    local allowed = profile_parsers[cfg.profile]
+    if allowed then
+      local set = {}
+      for _, parser in ipairs(allowed) do set[parser] = true end
+      local filtered = {}
+      for _, parser in ipairs(ts.ensure_installed) do
+        if set[parser] then filtered[#filtered + 1] = parser end
+      end
+      ts.ensure_installed = filtered
+    end
   end,
 }

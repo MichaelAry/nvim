@@ -7,7 +7,7 @@ return {
   opts = {
     -- Batch commands should never replace the last interactive session.
     sessions = { autosave = { last = interactive, cwd = interactive } },
-    features = { large_buf = { size = 1024 * 1024, lines = 30000 } },
+    features = { large_buf = { size = 1024 * 1024, lines = 30000, line_length = 1000 } },
     diagnostics = {
       virtual_text = { spacing = 2, source = "if_many" },
       float = { border = "rounded" },

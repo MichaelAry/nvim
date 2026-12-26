@@ -1,3 +1,5 @@
+local cfg = require "config"
+
 return {
   {
     "folke/snacks.nvim",
@@ -5,24 +7,48 @@ return {
       local dash = opts.dashboard
       dash.width = 46
       dash.preset.header = "N E O V I M"
-      table.insert(dash.preset.keys, {
-        key = "p",
-        action = "<Leader>fp",
-        icon = require("astroui").get_icon("FolderOpen", 0, true),
-        desc = "Projects  ",
-      })
+      local get_icon = require("astroui").get_icon
+      dash.preset.keys = {
+        { key = "n", action = "<Leader>n", icon = get_icon("FileNew", 0, true), desc = "Новый файл        " },
+        { key = "f", action = "<Leader>ff", icon = get_icon("Search", 0, true), desc = "Найти файл        " },
+        { key = "o", action = "<Leader>fo", icon = get_icon("DefaultFile", 0, true), desc = "Недавние файлы    " },
+        { key = "w", action = "<Leader>fw", icon = get_icon("WordFile", 0, true), desc = "Поиск текста      " },
+        { key = "'", action = "<Leader>f'", icon = get_icon("Bookmarks", 0, true), desc = "Метки             " },
+        { key = "s", action = "<Leader>Sl", icon = get_icon("Refresh", 0, true), desc = "Последняя сессия  " },
+        { key = "p", action = "<Leader>Pp", icon = get_icon("FolderOpen", 0, true), desc = "Проекты           " },
+        { key = "g", action = "<Leader>gg", icon = get_icon("Git", 0, true), desc = "LazyGit           " },
+        { key = "c", action = "ConfigHealth", icon = get_icon("ActiveLSP", 0, true), desc = "Проверка конфига  " },
+        { key = "q", action = "<Cmd>confirm qall<CR>", icon = get_icon("BufferClose", 0, true), desc = "Выход             " },
+      }
       dash.sections = {
         { section = "header", padding = 1 },
         { section = "keys", padding = 1 },
         {
+          section = "projects",
+          title = "Проекты",
+          padding = 1,
+          limit = 4,
+          enabled = function() return vim.o.lines >= 28 end,
+        },
+        {
           section = "recent_files",
           cwd = true,
+          title = "Недавние файлы",
           limit = 4,
           padding = 1,
-          enabled = function() return vim.o.lines >= 22 end,
+          enabled = function() return vim.o.lines >= 24 end,
         },
         { section = "startup" },
       }
+      if cfg.ui.notifications then
+        opts.notifier = vim.tbl_deep_extend("force", opts.notifier or {}, {
+          timeout = 2500,
+          sort = { "level", "added" },
+          top_down = true,
+        })
+      end
+      opts.scroll = vim.tbl_deep_extend("force", opts.scroll or {}, { enabled = cfg.ui.smooth_scroll })
+      opts.scope = vim.tbl_deep_extend("force", opts.scope or {}, { enabled = cfg.ui.current_scope })
     end,
   },
   {
@@ -44,6 +70,7 @@ return {
         c.cmd_info(),
         c.fill(),
         wide(120, c.lsp()),
+        wide(115, c.treesitter()),
         wide(100, c.virtual_env()),
         c.nav { scrollbar = false },
       }
@@ -54,7 +81,7 @@ return {
   {
     "nvim-neo-tree/neo-tree.nvim",
     opts = {
-      filesystem = { hijack_netrw_behavior = "open_default" },
+      filesystem = { hijack_netrw_behavior = "open_default", follow_current_file = { enabled = true } },
       window = {
         position = "right",
         width = 34,

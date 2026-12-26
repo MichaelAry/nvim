@@ -23,6 +23,6 @@ if not pcall(require, "lazy") then
   vim.cmd.quit()
 end
 
-require "toolchains"
+require "core.toolchains"
 require "lazy_setup"
 require "polish"

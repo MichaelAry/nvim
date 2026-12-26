@@ -27,6 +27,9 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     opts = {
+      current_line_blame = false,
+      current_line_blame_opts = { delay = 500, virt_text_pos = "eol" },
+      current_line_blame_formatter = "<author>, <author_time:%Y-%m-%d> · <summary>",
       signs_staged = {
         add = { text = "A" },
         change = { text = "M" },

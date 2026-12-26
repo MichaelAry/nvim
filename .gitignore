@@ -1,0 +1,23 @@
+-- Local overrides and secrets
+lua/local.lua
+local.lua
+.env
+.env.*
+*.key
+*.pem
+
+-- Editor and OS files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+-- Project memory and agent-owned documentation
+.project-memory.json
+AGENTS.md
+docs/agent/
+
+-- Generated artifacts
+KEYMAPS.generated.md
+tests/.cache/

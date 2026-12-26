@@ -1,3 +1,5 @@
+local cfg = require "config"
+
 require("lazy").setup({
   {
     "AstroNvim/AstroNvim",
@@ -6,7 +8,7 @@ require("lazy").setup({
     opts = { -- AstroNvim options must be set here with the `import` key
       mapleader = " ", -- This ensures the leader key must be configured before Lazy is set up
       maplocalleader = ",", -- This ensures the localleader key must be configured before Lazy is set up
-      icons_enabled = vim.env.NVIM_ASCII ~= "1",
+      icons_enabled = cfg.ui.icons,
       pin_plugins = nil, -- Default will pin plugins when tracking `version` of AstroNvim, set to true/false to override
       update_notifications = true, -- Enable/disable notification about running `:Lazy update` twice to update pinned plugins
     },

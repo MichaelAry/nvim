@@ -1,6 +1,6 @@
 # Neovim · AstroNvim 6
 
-Персональная конфигурация Neovim на базе [AstroNvim 6](https://github.com/AstroNvim/AstroNvim) и [lazy.nvim](https://github.com/folke/lazy.nvim). Тёмная монохромная палитра, русская раскладка в нормальном режиме, LSP, форматирование при сохранении, отладка, тесты, задачи сборки и собственные инструменты рабочего пространства.
+Персональная конфигурация Neovim на базе [AstroNvim 6](https://github.com/AstroNvim/AstroNvim) и [lazy.nvim](https://github.com/folke/lazy.nvim). Тёмная монохромная палитра, русская раскладка в нормальном режиме, LSP, форматирование при сохранении, отладка, тесты, сборка проектов, HTTP-клиент, работа с базами данных и собственные инструменты рабочего пространства.
 
 - Репозиторий: <https://github.com/MichaelAry/nvim>
 - Полный справочник сочетаний клавиш: [KEYMAPS.md](KEYMAPS.md)
@@ -8,47 +8,58 @@
 
 ## Возможности
 
-- **Рабочее пространство**: Focus, Zen и Zoom с центрированной колонкой до 104 символов; проводник справа; стартовый экран и восстановление сессии каталога.
-- **Поиск и навигация**: Snacks Picker, Flash, Harpoon, Aerial, Treesitter-контекст, поиск и замена Grug-far, история недавних копирований.
-- **Разработка**: LSP через AstroLSP, дополнение Blink, форматирование при сохранении, отладка DAP, запуск и сборка текущего файла через Overseer, тесты Neotest.
+- **Рабочее пространство**: Focus, Zen и Zoom, проводник Neo-tree справа, Oil для файловой системы как текста, стартовый экран с проектами и недавними файлами, сессии каталога.
+- **Поиск и навигация**: Snacks Picker, Flash, Harpoon, Aerial, Trouble, Treesitter-контекст, Grug-far, история копирований, плавная прокрутка.
+- **Редактирование**: mini.move, mini.ai, mini.surround, mini.align, mini.splitjoin, dial.nvim, text-case.nvim, автоформатирование, мультикурсоры Neovim 0.13+.
+- **Разработка**: LSP через AstroLSP, дополнение Blink, отладка DAP, запуск и сборка файлов и проектов через Overseer, тесты Neotest, покрытие кода.
+- **Проекты**: автоопределение Cargo, Go, CMake, Make, Maven, Gradle, .NET, Node.js (npm/pnpm/Yarn/Bun), Python; выбор окружения, аргументов и стандартного ввода; задачи, повтор и остановка процессов.
 - **Языки**: Bash, HTML/CSS, JavaScript/TypeScript/JSX/TSX, C/C++, C#, Python, Java, Rust, Go, Lua, Dockerfile, YAML/Compose, JSON/JSONC, TOML, Markdown, SQL, LaTeX.
-- **Git**: LazyGit, Gitsigns, Diffview с разрешением конфликтов через `,`.
-- **Оформление**: монохромная тема `astrodark`, адаптивная строка состояния, русские подписи в which-key, ASCII-режим без Nerd Font, необязательная интеграция Discord.
+- **Дополнительно**: HTTP-клиент Kulala, базы данных vim-dadbod-ui, предпросмотр Markdown и веб-страниц, VimTeX, рефакторинг Refactoring.nvim, необязательные hardtime и Obsidian.
+- **Git**: LazyGit, Gitsigns с переключаемым blame, Diffview, история строки/выделения, управление worktree.
+- **Оформление**: монохромная тема `astrodark`, русские подписи which-key, адаптивная строка состояния, ASCII-режим без Nerd Font.
 
 ## Требования
 
-- **Neovim 0.11+** (AstroNvim 6). Конфигурация проверена на Neovim 0.13; отдельные возможности мультикурсоров доступны только на 0.13+.
-- **Git**, компилятор C, `ripgrep` — для установки плагинов, Treesitter и поиска.
+- **Neovim 0.12+**. AstroNvim 6 поддерживает 0.11+, но закреплённая ветка `nvim-treesitter` требует 0.12. Мультикурсоры доступны в Neovim 0.13+.
+- **Git**, компилятор C, `tar`, `curl`, `ripgrep` — для установки плагинов, Treesitter и поиска.
 - **Node.js с npm**, **Python**, **Go**, **Rust** (с `rustfmt` и `rust-src`), **JDK**, **.NET SDK** — для соответствующих языков и инструментов.
-- **Nerd Font** желателен. Без него запускайте `NVIM_ASCII=1 nvim`: иконки заменяются текстовыми обозначениями.
-- **Firefox** — для отладки веб-страниц.
-- Для LaTeX нужен `pdflatex`.
+- **Nerd Font** желателен. Без него запускайте `NVIM_ASCII=1 nvim`.
+- **Firefox** — для отладки веб-страниц; **pdflatex** — для LaTeX.
 
-Плагины и большинство LSP-серверов, форматтеров и отладчиков ставятся через [lazy.nvim](https://github.com/folke/lazy.nvim) и [Mason](https://github.com/mason-org/mason.nvim). Тяжёлые SDK и отдельные программы лежат вне репозитория, в `~/.local/share/nvim/sdk`, и подключаются файлом [lua/toolchains.lua](lua/toolchains.lua).
+Плагины и инструменты устанавливаются через lazy.nvim и Mason. Тяжёлые SDK лежат вне репозитория, в `~/.local/share/nvim/sdk`, и подключаются [lua/core/toolchains.lua](lua/core/toolchains.lua).
 
 ## Установка
 
-### Новая машина
+### Скрипт установки
+
+```bash
+git clone https://github.com/MichaelAry/nvim.git ~/.config/nvim
+cd ~/.config/nvim
+scripts/install.sh --profile full
+```
+
+Скрипт проверяет версии Neovim и системные зависимости, архивирует существующую конфигурацию, копирует файлы и при подтверждении выполняет `:Lazy restore` и `:MasonToolsInstallSync`. Системные пакеты автоматически не устанавливаются. Полезные флаги: `--dry-run`, `--yes`, `--skip-mason`, `--target DIR`.
+
+### Вручную
 
 ```bash
 git clone https://github.com/MichaelAry/nvim.git ~/.config/nvim
 nvim
 ```
 
-При первом запуске lazy.nvim установится и подтянет плагины. Затем выполните в Neovim:
+При первом запуске lazy.nvim установится и подтянет плагины. Затем в Neovim:
 
 ```vim
 :Lazy restore
 :MasonToolsInstall
 :checkhealth
 :checkhealth vim.lsp
+:ConfigHealth
 ```
-
-`:Lazy restore` фиксирует версии плагинов по [lazy-lock.json](lazy-lock.json). `:MasonToolsInstall` устанавливает недостающие инструменты из списка в [lua/plugins/mason.lua](lua/plugins/mason.lua).
 
 ### Локальные SDK
 
-Эти каталоги не входят в git и переносятся отдельно:
+Эти каталоги не входят в Git и переносятся отдельно:
 
 | Путь в `~/.local/share/nvim/sdk` | Назначение |
 | --- | --- |
@@ -59,190 +70,220 @@ nvim
 | `jdtls/` | Локальная сборка Eclipse JDT LS |
 | `latexindent/lib/` | Совместимая `libcrypt` для Fedora |
 
-[toolchains.lua](lua/toolchains.lua) добавляет эти пути только в окружение Neovim и его дочерних процессов, не меняя login shell.
+## Профили и локальные настройки
+
+Профиль задаётся переменной `NVIM_PROFILE` или в локальном файле `lua/local.lua` (исключён из Git; пример — [lua/local.lua.example](lua/local.lua.example)).
+
+| Профиль | Набор инструментов Mason |
+| --- | --- |
+| `minimal` | Lua, Bash, JSON/YAML/TOML, Treesitter |
+| `web` | `minimal` + HTML/CSS/JS/TS, ESLint, Biome, Prettier, Firefox/JS DAP |
+| `systems` | `minimal` + C/C++, Rust, Go, Clang/CodeLLDB/Delve, cargo-nextest |
+| `backend` | `minimal` + Python, Java, C#, Go, SQL, Docker, соответствующие DAP |
+| `full` | всё перечисленное + Markdown и LaTeX |
+
+```lua
+-- lua/local.lua
+return {
+  profile = "full",
+  ui = { auto_resize_windows = true, rainbow_delimiters = true },
+  features = { http = true, database = true, markdown = true, latex = true },
+  optional = { hardtime = false, obsidian = false },
+  backups = { keep = 15 },
+}
+```
 
 ## Структура репозитория
 
 | Путь | Назначение |
 | --- | --- |
-| [init.lua](init.lua) | Точка входа: lazy.nvim, `toolchains`, `lazy_setup`, `polish` |
-| [lua/lazy_setup.lua](lua/lazy_setup.lua) | Настройка lazy.nvim, импорт AstroNvim и локальных плагинов |
-| [lua/toolchains.lua](lua/toolchains.lua) | Подключение локальных SDK из `~/.local/share/nvim/sdk` |
-| [lua/polish.lua](lua/polish.lua) | Filetype-правила, `langmap`, автокоманды, `:ConfigBackup` |
-| [lua/plugins/astrocore.lua](lua/plugins/astrocore.lua) | Базовые опции, диагностика, автокоманды и общие клавиши |
-| [lua/plugins/astrolsp.lua](lua/plugins/astrolsp.lua) | LSP-серверы, форматирование и настройки отдельных серверов |
-| [lua/plugins/astroui.lua](lua/plugins/astroui.lua) | Монохромная палитра, тема и подсветка |
-| [lua/plugins/shortcuts.lua](lua/plugins/shortcuts.lua) | Дополнительные клавиши: Flash, Harpoon, запуск, тесты, Git |
-| [lua/plugins/which-key.lua](lua/plugins/which-key.lua) | Русские подписи и оформление подсказок |
-| [lua/plugins/interface.lua](lua/plugins/interface.lua) | Стартовый экран, строка состояния, Neo-tree справа |
-| [lua/plugins/workbench.lua](lua/plugins/workbench.lua) | Flash, Harpoon, Grug-far, Diffview, Overseer, Neotest, контекст |
-| [lua/plugins/debug.lua](lua/plugins/debug.lua) | Адаптеры и конфигурации DAP |
-| [lua/plugins/completion.lua](lua/plugins/completion.lua) | Настройки Blink |
-| [lua/plugins/mason.lua](lua/plugins/mason.lua) | Список инструментов Mason |
-| [lua/plugins/none-ls.lua](lua/plugins/none-ls.lua) | Форматтеры Prettier и shfmt |
-| [lua/plugins/user.lua](lua/plugins/user.lua) | mini.surround, mini.align, mini.splitjoin, Gitsigns |
-| [lua/plugins/treesitter.lua](lua/plugins/treesitter.lua) | Дополнительные парсеры Treesitter |
-| [lua/plugins/zen.lua](lua/plugins/zen.lua) | Оформление Focus, Zen и Zoom |
-| [lua/workbench/](lua/workbench/) | Режимы, сессии, история копирований, запуск и Python |
-| [lua/workbench/run.lua](lua/workbench/run.lua) | Запуск и сборка текущего файла |
+| [init.lua](init.lua) | Точка входа: lazy.nvim, `core.toolchains`, `lazy_setup`, `polish` |
+| [lua/config.lua](lua/config.lua) | Загрузка профиля и пользовательских настроек |
+| [lua/core/profiles.lua](lua/core/profiles.lua) | Профили, группы инструментов и значения по умолчанию |
+| [lua/core/toolchains.lua](lua/core/toolchains.lua) | Подключение локальных SDK |
+| [lua/core/health.lua](lua/core/health.lua) | Команды `:ConfigHealth` и `:ConfigInfo` |
+| [lua/languages/](lua/languages/) | Настройки LSP и парсеров по языкам |
+| [lua/ui/palette.lua](lua/ui/palette.lua) | Монохромная палитра и цвета терминала |
+| [lua/plugins/](lua/plugins/) | Спецификации плагинов и групп клавиш |
+| [lua/plugins/editor.lua](lua/plugins/editor.lua) | mini.move, dial, text-case, mini.ai, Oil, rainbow-delimiters, render-markdown, Trouble, refactoring |
+| [lua/plugins/tools.lua](lua/plugins/tools.lua) | Kulala, vim-dadbod, VimTeX, Markdown Preview, покрытие |
+| [lua/plugins/shortcuts.lua](lua/plugins/shortcuts.lua) | Пользовательские сочетания клавиш |
+| [lua/plugins/interface.lua](lua/plugins/interface.lua) | Стартовый экран, строка состояния, Neo-tree, уведомления |
+| [lua/plugins/astrocore.lua](lua/plugins/astrocore.lua) | Опции, диагностика, автокоманды и общие клавиши |
+| [lua/plugins/astrolsp.lua](lua/plugins/astrolsp.lua) | Сборка LSP-конфигурации из языковых модулей и форматирование |
+| [lua/plugins/astroui.lua](lua/plugins/astroui.lua) | Тема и подсветка, включая rainbow-delimiters, render-markdown, Trouble |
+| [lua/workbench/run.lua](lua/workbench/run.lua) | Запуск текущего файла, аргументы, окружение, stdin, задачи Overseer |
+| [lua/workbench/build.lua](lua/workbench/build.lua) | Определение проекта и действия run/build/check/test/clean/clippy/asan |
+| [lua/workbench/projects.lua](lua/workbench/projects.lua) | Избранные и недавние проекты, сессии, информация, терминал |
+| [lua/workbench/backup.lua](lua/workbench/backup.lua) | Резервные копии конфигурации и восстановление |
+| [lua/workbench/edit.lua](lua/workbench/edit.lua) | Дублирование строк, dial, преобразование регистра |
+| [lua/workbench/python.lua](lua/workbench/python.lua) | Поиск и выбор Python-окружения, перезапуск LSP |
+| [lua/workbench/git.lua](lua/workbench/git.lua) | Worktree, сравнение с веткой, история строки |
+| [lua/workbench/web.lua](lua/workbench/web.lua) | Предпросмотр статических сайтов |
 | [lua/workbench/mode.lua](lua/workbench/mode.lua) | Focus, Zen и Zoom |
-| [lua/workbench/session.lua](lua/workbench/session.lua) | Восстановление сессий и резервные архивы |
+| [lua/workbench/session.lua](lua/workbench/session.lua) | Восстановление сессий |
 | [lua/workbench/history.lua](lua/workbench/history.lua) | История недавних `y` |
-| [lua/workbench/python.lua](lua/workbench/python.lua) | Поиск Python из `.venv`, `venv` или активной среды |
-| [lua/workbench/labels.lua](lua/workbench/labels.lua) | Русские подписи для which-key и поиска клавиш |
+| [lua/workbench/labels.lua](lua/workbench/labels.lua) | Русские подписи which-key |
+| [scripts/install.sh](scripts/install.sh) | Установка на машину |
+| [scripts/generate-keymaps.lua](scripts/generate-keymaps.lua) | Генерация `KEYMAPS.generated.md` из активной сессии |
+| [scripts/check-keymaps.lua](scripts/check-keymaps.lua) | Проверка, что все глобальные лидер-сочетания описаны в `KEYMAPS.md` |
 | [KEYMAPS.md](KEYMAPS.md) | Полный справочник сочетаний клавиш |
-| [AGENTS.md](AGENTS.md), [docs/agent/](docs/agent/) | Рабочие заметки и служебная документация проекта |
+| `.gitignore` | Исключает `lua/local.lua`, секреты, резервные копии и служебные заметки агентов |
 
 ## Как устроена конфигурация
 
 ### Запуск
 
-1. `init.lua` проверяет и при необходимости клонирует lazy.nvim.
-2. `lua/toolchains.lua` добавляет локальные SDK в `PATH` и переменные окружения.
-3. `lua/lazy_setup.lua` подключает AstroNvim 6, `lua/community.lua` и все файлы из `lua/plugins/`.
-4. `lua/polish.lua` настраивает filetype-правила, раскладку и автокоманды.
+1. `init.lua` проверяет lazy.nvim.
+2. `core/toolchains.lua` добавляет локальные SDK в окружение Neovim.
+3. `core/profiles.lua` собирает настройки профиля и `lua/local.lua`.
+4. `lazy_setup.lua` подключает AstroNvim 6, community и локальные плагины.
+5. `polish.lua` настраивает filetype-правила, раскладку, автокоманды, резервное копирование и команды.
 
 ### Раскладка и лидер
 
-- `Space` — основная клавиша-лидер. Нажмите её и подождите: which-key покажет доступные команды с русскими подписями.
-- `,` — локальная клавиша-лидер. Используется, в частности, Diffview, чтобы не конфликтовать с `Space b` и `Space e`.
-- `Space ?` открывает поиск по всем сочетаниям, `Space f k` — список клавиш в picker.
-- В нормальном режиме русские буквы соответствуют физическим клавишам QWERTY: например, `оо` перемещает курсор на две строки вниз. Раскладка при вводе текста сохраняется.
+- `Space` — основная клавиша-лидер; нажмите и подождите, чтобы увидеть which-key с русскими подписями.
+- `,` — локальная клавиша-лидер; используется в Diffview и VimTeX.
+- `Space ?` — поиск по сочетаниям, `Space f k` — список клавиш в picker.
+- В нормальном режиме русские буквы соответствуют физическим клавишам QWERTY; раскладка при вводе сохраняется.
 
 ### Focus, Zen и Zoom
 
-- `Space Z` — **Focus**: центрирует текст до 104 символов, включает перенос длинных строк и скрывает номера, знаки и направляющие отступов.
-- `Space z` или `Space u Z` — **Zen**: то же оформление плюс отключение диагностики, дополнения, автоматических сигнатур, подсказок типов, CodeLens, закреплённого контекста и виртуальных строк. Автоформатирование продолжает работать.
-- `Space u z` — **Zoom**: разворачивает окно без потери номеров строк и оформления.
-- Повторите сочетание или выполните `:close`, чтобы вернуться. Дерево отступов и подсветка ссылок в Focus/Zen отключаются.
-- В обычных окнах перенос включён для Markdown, текста и сообщений коммита; переключатель — `Space u w`.
+- `Space Z` — **Focus**: центрирует текст до 104 символов, включает перенос, скрывает номера, знаки и направляющие.
+- `Space z` или `Space u Z` — **Zen**: дополнительно отключает диагностику, дополнение, автоматические сигнатуры, inlay hints, CodeLens и контекст.
+- `Space u z` — **Zoom**: разворачивает окно без потери оформления.
+- Повторите сочетание или выполните `:close`. Автоформатирование в Zen продолжает работать.
 
-### Буферы, сессии и черновики
+### Редактирование
 
-- Запуск `nvim` без файлов в каталоге проекта восстанавливает сохранённую сессию каталога; домашний каталог исключён. Отключить восстановление: `NVIM_NO_RESTORE=1 nvim`.
-- `Space .` открывает или закрывает черновик текущего проекта, `Space f .` — список черновиков.
-- `Space S .` возвращает сессию текущего каталога, `Space S l` — последнюю сессию, `Space S s` / `Space S S` сохраняют сессию / сессию каталога.
-- Пакетные и headless-запуски не перезаписывают последнюю интерактивную сессию.
-- Автосохранение сессии происходит при выходе; сессии хранятся отдельно от конфигурации.
-
-### История копирований
-
-История хранит в памяти до 40 фрагментов, скопированных командой `y` внутри Neovim. Она пропускает файлы `.env*`, служебные буферы и буферы с `vim.b.private = true`, а также слишком крупные фрагменты. `Space y y` вставляет выбранный фрагмент, `Space y c` очищает историю. Стандартные регистры Neovim, ShaDa и системный буфер обмена работают независимо.
+- `mini.move` — `Alt-h/j/k/l` для перемещения строк и выделений; `Alt-d` / `Alt-Shift-d` дублируют строку или выделение вниз/вверх.
+- `dial.nvim` — `Ctrl-a` / `Ctrl-x` увеличивают и уменьшают числа, hex, даты, версии, `true/false`, `yes/no`, `on/off`.
+- `text-case.nvim` — `Space v c/p/s/k/u/l/t` преобразуют слово или выделение в camelCase, PascalCase, snake_case, kebab-case, UPPER_CASE, lowercase, Title Case.
+- `mini.ai` расширяет текстовые объекты; `mini.surround` — обрамления `gsa/gsd/gsr`; `mini.align` — `Space a a/aA`; `mini.splitjoin` — `gS`.
+- `Space /` комментирует строку/выделение. `Space y y` вставляет из истории копирований.
+- `-` открывает текущий каталог в Oil.
+- `render-markdown.nvim` включается для Markdown; `:MarkdownPreview` открывает предпросмотр в браузере (`Space r m` — переключить).
 
 ### LSP и форматирование
 
-- Серверы подключаются через AstroLSP; Mason автоматически включает установленные серверы.
-- Автоформатирование включено при сохранении. Для больших файлов AstroCore отключает тяжёлые функции: порог — **1 МиБ** и **30 000 строк**, а также очень длинные строки.
-- Таймаут форматирования — 2500 мс.
-- Встроенное форматирование отключено у серверов, которые дублировали бы внешние форматтеры: `lua_ls`, `bashls`, `ts_ls`, `html`, `cssls`, `jsonls`, `yamlls`, `docker_compose_language_service`, `pyright`.
-- Форматирование: StyLua для Lua, shfmt для Shell, Prettier для веба/YAML/JSON/Markdown, Ruff для Python, clangd с clang-format для C/C++, rustfmt через rust-analyzer, gofumpt через gopls, Taplo для TOML, latexindent для LaTeX.
-- `Space l f` форматирует файл или выделение, если сервер поддерживает диапазоны. `Space u f` / `Space u F` переключают автоформатирование буфера / глобально.
-- Большие файлы и длинные строки обрабатываются без Treesitter и LSP-подсказок, чтобы редактор оставался отзывчивым.
+- Серверы подключаются через AstroLSP; настройки каждого языка лежат в `lua/languages/`.
+- Автоформатирование при сохранении отключается для больших файлов: порог — **1 МиБ**, **30 000 строк**, длинные строки. Таймаут — 2500 мс.
+- Встроенное форматирование отключено у серверов, дублирующих внешние форматтеры: `lua_ls`, `bashls`, `ts_ls`, `html`, `cssls`, `jsonls`, `yamlls`, `docker_compose_language_service`, `pyright`, `biome`.
+- Форматирование: StyLua, shfmt, Prettier, Ruff, clangd + clang-format, rustfmt, gofumpt, Taplo, latexindent.
+- `Space l f` форматирует файл или выделение; `Space l o` организует импорты; `Space l p` выбирает Python-окружение и перезапускает `pyright`/`ruff`.
+- `Space l e`, `Space l v`, `Space l n` — извлечение функции, извлечение переменной и встраивание переменной (Refactoring.nvim).
 
-### Запуск, сборка, отладка и тесты
+### Запуск, сборка и проекты
 
-- `F8` или `Space r r` сохраняет файл и запускает его через Overseer.
-- `Space r b` собирает файл или проверяет синтаксис/типы.
-- `Space r p` выбирает задачу проекта Overseer, `Space r t` открывает список задач, `Space r a` — действия с задачей.
-- Для C и C++ используются C17 и C++20 с отладочными символами. CodeLLDB предлагает путь к собранной программе в кэше Neovim; в сложных проектах выбирайте задачу сборки через `Space r p`.
-- Java запускает отдельный файл, а JDT LS находит классы с `main` для отладки. JDK 25, .NET SDK 10 и JDT LS 1.64 на этой машине размещены в `~/.local/share/nvim/sdk/{jdk,dotnet,jdtls}`. Сборка JDT LS взята из [Eclipse Milestones](https://download.eclipse.org/jdtls/milestones/1.64.0/) и обновляется отдельно от Mason.
-- Для C# выбирайте собранную DLL; Rust использует Cargo при наличии манифеста, Go запускает пакет внутри модуля, C# ищет ближайший проект.
-- JS запускается через Node, TS и JSX через `tsx`. HTML открывается в браузере, для CSS используется соседний `index.html`. В отладчике можно указать URL для Firefox.
-- Python-сервер, запуск, отладчик и Neotest ищут `.venv` и `venv` в проекте, затем активную среду Python или Conda.
-- Pyright, TypeScript, gopls и clangd предлагают импорты или заголовки при дополнении.
-- Neotest подключает адаптеры Python, Go, Rust, .NET, Vitest и Jest. Для запуска нужны зависимости соответствующего проекта.
-- Для точных путей заголовков и флагов C/C++ используйте `compile_commands.json`. Java получает отдельный рабочий каталог для каждого корня проекта.
+- `F8` или `Space r r` сохраняет и запускает текущий файл; `Space r R` — с аргументами.
+- `Shift-F8` запускает текущий проект; `Space r B` собирает, `Space r b` собирает/проверяет файл, `Space r c` очищает, `Space r k` запускает Clippy, `Space r A` собирает CMake с ASan/UBSan.
+- `Ctrl-F8` или `Space r l` повторяют последнюю задачу Overseer; `Space r s` останавливает запущенные процессы; `Space r o` открывает последний вывод.
+- `Space r e` выбирает `.env`-файл для задачи, `Space r i` — файл стандартного ввода.
+- `Space r p`, `Space r t`, `Space r a` — выбор, список и действия задач Overseer.
+- `Space r w` запускает предпросмотр статического сайта через `live-server` (или `python3 -m http.server`), `Space r m` — предпросмотр Markdown.
+- Проекты: `Space P p` выбор, `Space P r` недавние/избранные, `Space P a`/`Space P d` избранное, `Space P s` сохранить сессию, `Space P c` закрыть, `Space P i` информация, `Space P t` терминал проекта.
+- Определение проекта: `.csproj/.sln/.slnx`, `Cargo.toml`, `go.mod`, `pom.xml`, `build.gradle*`, `CMakeLists.txt`, `Makefile`, `package.json`, `pyproject.toml`/`requirements.txt`/`manage.py`.
+- Python-окружение ищется в `.venv`, `venv`, затем в `VIRTUAL_ENV`/`CONDA_PREFIX`; выбор можно сохранить для проекта.
+- Для C/C++ доступны C17/C++20 с отладочными символами; CodeLLDB проверяет актуальность собранного файла и предлагает пересобрать устаревший бинарник.
+- Для C# выбирайте проект внутри решения; Rust использует Cargo и при наличии `cargo-nextest` запускает `cargo nextest run`.
 
-### Оформление и интерфейс
+### Отладка и тесты
 
-- Палитра задаётся в [lua/plugins/astroui.lua](lua/plugins/astroui.lua); тема — `astrodark`.
-- Цветовые образцы CSS отключены (`nvim-highlight-colors`). Первые 16 цветов встроенного терминала монохромны; внешние программы могут выводить собственные RGB-цвета.
-- Проводник Neo-tree открывается справа шириной 34 колонки. В дереве `P` включает предпросмотр, `Ctrl-p` переводит в него курсор.
-- Стартовый экран показывает команды, недавние файлы текущего каталога и быстрый переход к проектам (`p`).
-- Строка состояния скрывает второстепенные блоки при уменьшении ширины окна: Git-ветка, изменения, LSP и виртуальное окружение показываются начиная с определённой ширины.
+- `F5` / `F9` / `F10` / `F11` и `Space d ...` — управление DAP; `Space d E` вычисляет выражение или выделение.
+- Адаптеры: CodeLLDB, Python debugpy, Delve, netcoredbg, js-debug-adapter, bash-debug-adapter, Firefox debug adapter, Java debug adapter.
+- Neotest: `Space T n` ближайший тест, `Space T f` файл, `Space T a` все тесты, `Space T d` отладка теста, `Space T w` наблюдение, `Space T l` повтор, `Space T s` сводка, `Space T o` вывод, `Space T x` остановка, `Space T c` покрытие.
+- Адаптеры: Python, Go, Rust, .NET, Vitest, Jest. Для покрытия используется `nvim-coverage` (если тестовая среда создаёт данные покрытия).
+
+### Git и сервисы
+
+- `Space g g` — LazyGit. `Space g B` переключает blame текущей строки, `Space g a` показывает историю строки/выделения, `Space g w`/`Space g W` работают с worktree, `Space g v` сравнивает с веткой.
+- `Space g D` / `Space g H` / `Space g X` — Diffview.
+- `Space H r/a/l/e/o` — Kulala: выполнить запрос под курсором, все запросы, повторить, окружение, заголовки ответа.
+- `Space D` — vim-dadbod-ui; клиенты `sqlite3`, `psql`, `mysql` проверяются в `:ConfigHealth`.
+- `Space x t` — Trouble с диагностикой; `Space x d` / `Space x D` — picker диагностики файла/проекта.
+
+### Интерфейс и производительность
+
+- Палитра вынесена в `lua/ui/palette.lua`; терминал, rainbow-delimiters, render-markdown, Trouble и Kulala используют монохромные цвета.
+- Стартовый экран показывает русские подписи, проекты, недавние файлы и время запуска.
+- Уведомления автоматически скрываются через 2.5 с; включены плавная прокрутка и мягкая подсветка текущей области.
+- При включённом `ui.auto_resize_windows` окна выравниваются при переходе и изменении размера терминала.
+- Focus/Zen отключают тяжёлые функции; большие файлы не нагружают Treesitter и LSP.
+- `Space p p` показывает профиль загрузки; для стабильного запуска тяжёлые плагины загружаются по событию `VeryLazy`, `ft` или команде.
 
 ## Языки и инструменты
 
-| Языки / файлы | Сервер | Форматирование | Запуск и отладка / тесты |
+| Языки / файлы | Сервер | Форматирование | Запуск / отладка / тесты |
 | --- | --- | --- | --- |
 | Shell (`sh`, Bash) | bash-language-server, ShellCheck | shfmt | `bash file`, bash-debug-adapter |
-| HTML, CSS | HTML/CSS Language Server, Emmet | Prettier | Браузер / Firefox debug adapter |
-| JS, TS, JSX, TSX | typescript-language-server | Prettier | Node / tsx, js-debug-adapter; Neotest Vitest, Jest |
-| C, C++ | clangd | clangd + clang-format | C17 / C++20, CodeLLDB |
-| C# | csharp-ls | csharp-ls | `dotnet run/build`, netcoredbg; Neotest .NET |
-| Python | Pyright, Ruff | Ruff | Python из проекта, debugpy; Neotest Python |
-| Java | Eclipse JDT LS | JDT LS | `java file`, `javac`; java-debug-adapter |
-| Rust | rust-analyzer | rustfmt через rust-analyzer | `cargo run/build`, CodeLLDB; Neotest Rust |
-| Go | gopls | gopls + gofumpt | `go run/build`, delve; Neotest Go |
+| HTML, CSS | HTML/CSS LS, Emmet | Prettier | Браузер / `WebPreview` / Firefox DAP |
+| JS, TS, JSX, TSX | typescript-language-server, ESLint, Biome | Prettier | Node / tsx, js-debug-adapter; Neotest Vitest/Jest |
+| C, C++ | clangd | clangd + clang-format | C17/C++20, CodeLLDB, CMake ASan/UBSan |
+| C# | csharp-ls | csharp-ls | `dotnet run/build/test`, netcoredbg; Neotest .NET |
+| Python | Pyright, Ruff | Ruff | выбранный Python, debugpy; Neotest Python; pytest |
+| Java | Eclipse JDT LS | JDT LS | `java`/`javac`, Maven/Gradle, java-debug-adapter |
+| Rust | rust-analyzer | rustfmt | `cargo run/build/test/clippy`, cargo-nextest, CodeLLDB |
+| Go | gopls | gopls + gofumpt | `go run/build/test/vet`, delve; Neotest Go |
 | Lua | lua-language-server | StyLua | — |
 | Dockerfile | dockerls | dockerls | — |
-| YAML, Docker Compose | yamlls, Compose Language Service | Prettier | — |
-| JSON, JSONC | jsonls | Prettier | — |
+| YAML, Docker Compose | yamlls, Compose LS | Prettier | — |
+| JSON/JSONC | jsonls | Prettier | — |
 | TOML | Taplo | Taplo | — |
-| Markdown | Marksman | Prettier | — |
-| SQL | sqls | sqls | — |
-| LaTeX | TexLab | latexindent | `pdflatex` |
+| Markdown | Marksman | Prettier | render-markdown, Markdown Preview |
+| SQL | sqls | sqls | vim-dadbod-ui |
+| LaTeX | TexLab | latexindent | VimTeX, pdflatex/latexmk |
 
-Открывайте C# внутри проекта с `.csproj`, `.sln` или `.slnx`, Rust — в каталоге Cargo. Для Java файл должен быть внутри проекта, а JDT LS сам определяет корень по `mvnw`, `gradlew`, `settings.gradle`, `.git`, `pom.xml`, `build.gradle` или `build.xml`.
+## Команды
 
-### Установленные инструменты Mason
-
-`firefox-debug-adapter`, `dockerfile-language-server`, `docker-compose-language-service`, `yaml-language-server`, `json-lsp`, `taplo`, `marksman`, `texlab`, `sqls`, `codelldb`, `netcoredbg`, `delve`, `js-debug-adapter`, `java-debug-adapter`, `bash-debug-adapter`, `latexindent`, `bash-language-server`, `shfmt`, `shellcheck`, `html-lsp`, `css-lsp`, `emmet-ls`, `typescript-language-server`, `prettier`, `clangd`, `csharp-language-server`, `gopls`, `rust-analyzer`, `pyright`, `ruff`, `debugpy`, `lua-language-server`, `stylua`, `tree-sitter-cli`. Если локальный JDT LS не найден, Mason устанавливает и `jdtls`.
-
-Проверка сервера: откройте нужный файл и выполните `:checkhealth vim.lsp`. Список инструментов: `:Mason`, установка недостающих — `:MasonToolsInstall`.
-
-## Клавиатура
-
-Полный справочник со всеми режимами, группами и клавишами внутри окон — в [KEYMAPS.md](KEYMAPS.md). Краткая карта разделов:
-
-| Клавиши | Раздел |
+| Команда | Назначение |
 | --- | --- |
-| `Space f` | Поиск, файлы, буферы, справка, проекты |
-| `Space b` | Буферы и сортировка |
-| `Space l` | Код, LSP, символы, форматирование |
-| `Space g` | Git, LazyGit, Diffview |
-| `Space d` | Отладка |
-| `Space r` | Запуск, сборка, задачи Overseer |
-| `Space T` | Тесты Neotest |
-| `Space t` | Терминал ToggleTerm |
-| `Space S` | Сессии |
-| `Space u` | Настройки и переключатели |
-| `Space x` | Диагностика, quickfix, location list |
-| `Space m` | Закладки Harpoon и мультикурсоры |
-| `Space y` | Копирование пути и история копирований |
-| `Space p` | Плагины, Mason, профилирование, резервная копия |
-| `Space a` | Выравнивание |
-| `Space ?` | Поиск по сочетаниям клавиш |
+| `:ConfigHealth` | Проверка окружения, SDK, функций и документации |
+| `:ConfigInfo` | Профиль, версия Neovim, путь конфигурации |
+| `:ConfigBackup` | Создать архив конфигурации |
+| `:ConfigBackups` | Показать архивы |
+| `:ConfigRestore [архив]` | Восстановить конфигурацию (с подтверждением и страховочной копией) |
+| `:Lazy`, `:Lazy sync`, `:Lazy update`, `:Lazy restore` | Управление плагинами |
+| `:Mason`, `:MasonToolsInstall` | Управление инструментами |
+| `:RunProject`, `:BuildProject`, `:CheckProject`, `:TestProject`, `:CleanProject`, `:ProjectInfo` | Проектные действия |
+| `:ProjectPick`, `:ProjectRecent`, `:ProjectFavorite`, `:ProjectSaveSession`, `:ProjectClose`, `:ProjectTerminal` | Проекты |
+| `:PythonSelectEnv` | Выбрать Python-окружение |
+| `:WebPreview`, `:WebPreviewStop` | Предпросмотр статического сайта |
+| `:MarkdownPreview`, `:MarkdownPreviewToggle`, `:MarkdownPreviewStop` | Предпросмотр Markdown в браузере |
+| `:checkhealth`, `:checkhealth vim.lsp` | Диагностика Neovim и LSP |
 
-## Резервные копии и обслуживание
+## Обслуживание и восстановление
 
-- `Space p B` или `:ConfigBackup` создаёт архив конфигурации и версий плагинов в `~/.local/state/nvim/config-backups/`. Архив также создаётся перед `:Lazy update` и `:Lazy sync`.
-- Для восстановления распакуйте нужный архив в каталог конфигурации и выполните `:Lazy restore`. SDK, проекты и сессии хранятся отдельно.
-- `Space p p` показывает время загрузки плагинов (`:Lazy profile`).
-- `Space p s` открывает панель Lazy, `Space p S` синхронизирует плагины, `Space p U` обновляет, `Space p u` проверяет обновления, `Space p a` обновляет Lazy и Mason.
-- `Space p i` устанавливает плагины, `Space p m` открывает Mason, `Space p M` обновляет инструменты Mason, `Space p B` делает резервную копию.
-- `Space l i` открывает `:checkhealth vim.lsp`.
-- Плагины восстанавливаются через `:Lazy restore`. SDK и программы вне каталога конфигурации нужно перенести отдельно или установить на новой машине.
+- Резервные копии хранятся в `~/.local/state/nvim/config-backups/`; по умолчанию сохраняются последние 15, страховочные `prerestore-*` не удаляются автоматически.
+- Архив создаётся перед `:Lazy update`, `:Lazy sync`, перед восстановлением и по `Space p B` / `:ConfigBackup`.
+- Для восстановления распакуйте архив вручную или выполните `:ConfigRestore`, затем `:Lazy restore`.
+- `scripts/generate-keymaps.lua` формирует `KEYMAPS.generated.md` из активной сессии, `scripts/check-keymaps.lua` проверяет покрытие `KEYMAPS.md`.
+
+```bash
+NVIM_NO_RESTORE=1 nvim --headless -u init.lua \
+  -c "luafile scripts/generate-keymaps.lua" -c "qa!"
+NVIM_NO_RESTORE=1 nvim --headless -u init.lua \
+  -c "luafile scripts/check-keymaps.lua" -c "qa!"
+```
 
 ## Переменные окружения
 
 | Переменная | Действие |
 | --- | --- |
-| `NVIM_ASCII=1` | Заменить Nerd Font иконки текстовыми обозначениями |
-| `NVIM_DISCORD=1` | Включить интеграцию Discord (presence.nvim) |
-| `NVIM_NO_RESTORE=1` | Не восстанавливать сессию каталога при запуске |
-| `LAZY` | Переопределить путь к lazy.nvim |
+| `NVIM_PROFILE` | Профиль: `minimal`, `web`, `systems`, `backend`, `full` |
+| `NVIM_ASCII=1` | Текстовые иконки вместо Nerd Font |
+| `NVIM_DISCORD=1` | Интеграция Discord |
+| `NVIM_NO_RESTORE=1` | Не восстанавливать сессию каталога |
+| `OBSIDIAN_VAULT` | Каталог заметок для необязательного Obsidian |
+| `LAZY` | Путь к lazy.nvim |
 
-## Полезные команды
+## Необязательные плагины
 
-| Команда | Назначение |
-| --- | --- |
-| `:Lazy` | Панель управления плагинами |
-| `:Lazy sync` / `:Lazy update` | Синхронизировать / обновить плагины |
-| `:Lazy restore` | Восстановить версии из `lazy-lock.json` |
-| `:Mason` | Панель инструментов |
-| `:MasonToolsInstall` | Установить отсутствующие инструменты |
-| `:ConfigBackup` | Создать архив конфигурации |
-| `:Neotree toggle` | Переключить проводник |
-| `:checkhealth` / `:checkhealth vim.lsp` | Диагностика Neovim и LSP-серверов |
-| `:Lazy profile` | Профиль времени загрузки плагинов |
+`hardtime.nvim` и `obsidian.nvim` выключены по умолчанию. Включите их в `lua/local.lua`:
+
+```lua
+return {
+  optional = { hardtime = true, obsidian = true },
+}
+```
+
+`presence.nvim` включается через `NVIM_DISCORD=1`.

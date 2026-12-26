@@ -1,40 +1,9 @@
-local tools = {
-  "firefox-debug-adapter",
-  "dockerfile-language-server",
-  "docker-compose-language-service",
-  "yaml-language-server",
-  "json-lsp",
-  "taplo",
-  "marksman",
-  "texlab",
-  "sqls",
-  "codelldb",
-  "netcoredbg",
-  "delve",
-  "js-debug-adapter",
-  "java-debug-adapter",
-  "bash-debug-adapter",
-  "latexindent",
-  "bash-language-server",
-  "shfmt",
-  "shellcheck",
-  "html-lsp",
-  "css-lsp",
-  "emmet-ls",
-  "typescript-language-server",
-  "prettier",
-  "clangd",
-  "csharp-language-server",
-  "gopls",
-  "rust-analyzer",
-  "pyright",
-  "ruff",
-  "debugpy",
-  "lua-language-server",
-  "stylua",
-  "tree-sitter-cli",
-}
-if not require("toolchains").local_jdtls then table.insert(tools, "jdtls") end
+local cfg = require "config"
+local tools = require("core.profiles").tools()
+local toolchains = require "core.toolchains"
+
+-- Mason's JDT LS is only needed when the local Eclipse milestone is absent.
+if not toolchains.local_jdtls and vim.tbl_contains(tools, "java-debug-adapter") then table.insert(tools, "jdtls") end
 
 return {
   "WhoIsSethDaniel/mason-tool-installer.nvim",

@@ -1,0 +1,20 @@
+-- Пример локальных настроек. Скопируйте в lua/local.lua и измените нужные поля.
+-- Файл lua/local.lua исключён из Git.
+return {
+  profile = "full", -- minimal | web | systems | backend | full
+  ui = {
+    auto_resize_windows = true,
+    rainbow_delimiters = true,
+  },
+  features = {
+    http = true,
+    database = true,
+  },
+  optional = {
+    hardtime = false,
+    obsidian = false,
+  },
+  backups = {
+    keep = 15,
+  },
+}

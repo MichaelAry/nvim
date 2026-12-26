@@ -9,8 +9,26 @@ return {
           for _, launch in ipairs(config.configurations) do
             if launch.request == "launch" then
               launch.program = function()
-                local bin = require("workbench.run").cache(vim.api.nvim_buf_get_name(0)) .. "/program"
+                local file = vim.api.nvim_buf_get_name(0)
+                local bin = require("workbench.run").cache(file) .. "/program"
                 local path = vim.fn.executable(bin) == 1 and bin or vim.fn.getcwd() .. "/"
+                if vim.fn.executable(bin) == 1 and vim.fn.getftime(bin) < vim.fn.getftime(file) then
+                  local choice = vim.fn.confirm("Собранный бинарник устарел. Пересобрать?", "&Да\n&Нет", 1)
+                  if choice == 1 then
+                    local dir = vim.fs.dirname(file)
+                    local cmd = require("workbench.run").command(vim.bo.filetype, file, dir, true)
+                    if type(cmd) == "table" then
+                      local result = vim.system(cmd, { cwd = dir, text = true }):wait()
+                      if result.code == 0 and vim.fn.executable(bin) == 1 then
+                        path = bin
+                      else
+                        vim.notify(result.stderr or "Ошибка сборки", vim.log.levels.ERROR)
+                      end
+                    end
+                  else
+                    path = vim.fn.getcwd() .. "/"
+                  end
+                end
                 return vim.fn.input("Executable: ", path, "file")
               end
             end
