@@ -9,7 +9,7 @@ return {
     servers = toolchains.local_jdtls and { "jdtls" } or {},
     -- AstroCore already defines the group. Re-adding it on each attach duplicates it in which-key.
     mappings = { n = { ["<Leader>l"] = false }, v = { ["<Leader>l"] = false } },
-    features = { signature_help = true, inlay_hints = false, semantic_tokens = true },
+    features = { signature_help = false, inlay_hints = false, semantic_tokens = true },
     formatting = {
       format_on_save = {
         enabled = cfg.editor.format_on_save,

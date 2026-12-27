@@ -3,7 +3,38 @@ local black, white = palette.black, palette.white
 local syntax, ui, term, rainbow = palette.syntax, palette.ui, palette.term, palette.rainbow
 
 return {
-  { "brenoprata10/nvim-highlight-colors", enabled = false },
+  {
+    "brenoprata10/nvim-highlight-colors",
+    event = { "User AstroFile", "InsertEnter" },
+    cmd = "HighlightColors",
+    keys = {
+      { "<Leader>uM", "<Cmd>HighlightColors Toggle<CR>", desc = "Toggle color highlighting" },
+    },
+    specs = {
+      {
+        "AstroNvim/astrocore",
+        opts = function(_, opts)
+          -- Keep the user's Zoom shortcut after enabling the plugin spec.
+          opts.mappings.n["<Leader>uz"] = {
+            function() require("workbench.mode").toggle "zoom" end,
+            desc = "Maximize window",
+          }
+        end,
+      },
+    },
+    opts = {
+      render = "virtual",
+      virtual_symbol = "■",
+      virtual_symbol_suffix = " ",
+      enable_named_colors = false,
+      enable_tailwind = true,
+      enable_var_usage = true,
+      exclude_buffer = function(bufnr)
+        local buffer = require "astrocore.buffer"
+        return buffer.is_large(bufnr) or not buffer.is_valid(bufnr)
+      end,
+    },
+  },
   {
     "AstroNvim/astrotheme",
     opts = function(_, opts)

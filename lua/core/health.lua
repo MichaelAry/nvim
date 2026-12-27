@@ -21,6 +21,13 @@ local function sdk_check(label, path)
   return check(label, vim.uv.fs_stat(path) ~= nil, path)
 end
 
+local function tool_check(label, package, command)
+  local mason = vim.fn.stdpath "data" .. "/mason/packages/" .. package
+  if vim.uv.fs_stat(mason) ~= nil then return check(label, true, "Mason") end
+  if executable(command) then return check(label, true, command) end
+  return check(label, false, "not installed")
+end
+
 function M.items()
   local cfg = require "config"
   local toolchains = require "core.toolchains"
@@ -53,6 +60,18 @@ function M.items()
   languages[#languages + 1] = check("LaTeX (pdflatex)", executable "pdflatex", "pdflatex")
   languages[#languages + 1] = check("SQL clients", executable "sqlite3" or executable "psql" or executable "mysql", "sqlite3/psql/mysql")
   items[#items + 1] = { title = "Languages and compilers", entries = languages }
+
+  items[#items + 1] = {
+    title = "Web development",
+    entries = {
+      tool_check("TypeScript LS", "typescript-language-server", "typescript-language-server"),
+      tool_check("Tailwind CSS LS", "tailwindcss-language-server", "tailwindcss-language-server"),
+      tool_check("Emmet LS", "emmet-language-server", "emmet-language-server"),
+      tool_check("ESLint LS", "eslint-lsp", "vscode-eslint-language-server"),
+      tool_check("Prettier", "prettier", "prettier"),
+      tool_check("JS debug adapter", "js-debug-adapter", "js-debug-adapter"),
+    },
+  }
 
   local sdk = vim.fn.stdpath "data" .. "/sdk"
   items[#items + 1] = {

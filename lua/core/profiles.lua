@@ -75,7 +75,8 @@ local tool_groups = {
   web = {
     "html-lsp",
     "css-lsp",
-    "emmet-ls",
+    "emmet-language-server",
+    "tailwindcss-language-server",
     "typescript-language-server",
     "eslint-lsp",
     "biome",

@@ -211,6 +211,11 @@ The Russian layout is mapped to physical QWERTY positions in normal mode; typing
 | --- | --- |
 | `Space l a` | Code actions |
 | `Space l A` | Source actions |
+| `Space l E` | Wrap with Emmet abbreviation (normal/visual) |
+| `Space l b` | Open DevDocs for the current filetype |
+| `Space l j` | Generate JSDoc/TSDoc annotation |
+| `Space l m` | Search MDN for the word under the cursor |
+| `Space l P` | Refresh npm dependency versions in `package.json` |
 | `Space l f` | Format file (or selection in visual mode) |
 | `Space l h` | Signature help |
 | `Space l r` | Rename symbol |
@@ -280,7 +285,10 @@ The Russian layout is mapped to physical QWERTY positions in normal mode; typing
 | `Space r o` | Show last task output |
 | `Space r e` | Choose `.env` file for tasks |
 | `Space r i` | Choose standard input file |
-| `Space r w` | Start web preview |
+| `Space r w` | Start web preview (project dev server, live-server or Python) |
+| `Space r W` | Stop web preview |
+| `Space r v` | Open the current preview URL in the browser |
+| `Space r V` | Restart web preview |
 | `Space r m` | Toggle Markdown preview in browser |
 | `Space r p` | Choose project task in Overseer |
 | `Space r t` | Open / close Overseer task list |
@@ -311,8 +319,16 @@ The Russian layout is mapped to physical QWERTY positions in normal mode; typing
 | `Space D` | Open / close vim-dadbod-ui |
 | `:MarkdownPreview` | Open Markdown preview in browser |
 | `:MarkdownPreviewStop` | Close Markdown preview |
-| `:WebPreview` | Start a local server for a static site |
+| `:WebPreview` | Start project or static web preview |
 | `:WebPreviewStop` | Stop preview server |
+| `:WebPreviewOpen` | Open the preview URL in the browser |
+| `:WebPreviewRestart` | Restart preview server |
+| `:DevdocsInstall` | Download offline DevDocs references |
+| `:DevdocsOpen` | Open the DevDocs picker |
+| `:DevdocsOpenCurrentFloat` | Open current filetype docs in a float |
+| `:Neogen` | Generate JSDoc/TSDoc annotation |
+| `:PackageInfoShowForce` | Refresh npm version hints |
+| `:HighlightColors Toggle` | Toggle inline color previews |
 
 ## Debugging
 
@@ -415,6 +431,7 @@ The Russian layout is mapped to physical QWERTY positions in normal mode; typing
 | `Space u i` | Indent settings |
 | `Space u l` | Statusline |
 | `Space u L` | CodeLens |
+| `Space u M` | Inline color highlighting (HEX/RGB/HSL/Tailwind) |
 | `Space u n` | Line numbering |
 | `Space u N` | Notifications |
 | `Space u p` | Paste mode |
@@ -517,6 +534,29 @@ Swap (`n`, `x`, `o`):
 | n | `-` | Open current directory in Oil |
 
 ## Completion and snippets
+
+Completion preselects the first item, previews ghost text, opens documentation after 60 ms (up to 112×30) and shows signature help on `(` while preserving normal `Enter` behavior. In JavaScript, TypeScript, JSX and TSX the LSP completion list includes JSDoc and auto-import entries.
+
+### Web snippets
+
+Available in `javascript`, `typescript`, `javascriptreact` and `typescriptreact`. React snippets are additionally available for JSX/TSX. Use `Tab` / `Shift-Tab` to move between snippet fields.
+
+| Trigger | Result |
+| --- | --- |
+| `clg` | `console.log(...)` |
+| `cer` | `console.error(...)` |
+| `ctb` | `console.table(...)` |
+| `ael` | `addEventListener` with handler body |
+| `afn` | Arrow function with body |
+| `asfn` | Async arrow function with body |
+| `fetch` | `fetch` with `response.ok` check and JSON parse |
+| `express` | Minimal Express GET server |
+| `ust` | `useState` hook (typed in TS/TSX) |
+| `uef` | `useEffect` hook with dependency array |
+| `urf` | `useRef` hook |
+| `tc` | `try/catch` block (TypeScript/TSX and JavaScript) |
+
+friendly-snippets additionally provides `qs`, `qsa`, `ae`, `rfc`, `rfce`, JSX wrappers and many standard language snippets.
 
 ### Insert mode
 
@@ -672,6 +712,8 @@ Snacks Picker and other plugins also provide their own window-local mappings; us
 - **Explorer/Oil**: Neo-tree keys work in the Neo-tree window; `-` opens Oil from any normal buffer.
 - **Diffview**: bindings work inside Diffview; exit with `Space g X` or the `,`-based keys in the table above.
 - **Profiles**: Mason tool sets and feature availability depend on `minimal`, `web`, `systems`, `backend`, `full`; HTTP keys require `features.http`, database keys require `features.database`, LaTeX requires `features.latex`.
+- **Web extensions**: Tailwind and Emmet LSPs attach to their supported web filetypes and require the corresponding Mason tools (included in the `web` and `full` profiles). `Space l b` needs docs downloaded with `:DevdocsInstall`; `Space l P` is useful in `package.json` buffers; `Space l E` works where `emmet-language-server` is attached; `Space u M` toggles color previews.
+- **Web preview**: `Space r w` prefers a `package.json` `dev`/`start`/`serve` script, then `live-server`, then Python's HTTP server; `Space r W` / `Space r v` / `Space r V` control the active preview. Stop a running preview before switching projects.
 - **Python environment**: `Space l p` saves the selected interpreter for the project root and restarts Pyright/Ruff.
 - **Project actions**: `Space r B`, `r c`, `r k`, `r A`, `r R`, `Shift-F8` depend on detected project and available command/marker. Single-file execution uses `F8`/`Space r r` and `Space r b`.
 - **Terminal function keys**: `Shift-F5`, `Ctrl-F5`, `Shift-F9`, `Shift-F11` may arrive as `F17`, `F29`, `F21`, `F23` in some terminals; AstroNvim maps both forms automatically.

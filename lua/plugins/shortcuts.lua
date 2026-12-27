@@ -34,6 +34,12 @@ local function markdown_preview()
     vim.notify("Open a Markdown file and try again", vim.log.levels.INFO)
   end
 end
+local function mdn()
+  local query = vim.fn.input("MDN search: ", vim.fn.expand "<cword>")
+  query = vim.trim(query)
+  if query == "" then return end
+  vim.ui.open("https://developer.mozilla.org/en-US/search?q=" .. vim.fn.urlencode(query))
+end
 
 local normal = {
   ["<Leader>j"] = { jump, desc = "Flash jump" },
@@ -70,7 +76,11 @@ local normal = {
   ["<Leader>re"] = { function() require("workbench.run").select_env() end, desc = "Choose environment file" },
   ["<Leader>ri"] = { function() require("workbench.run").select_input() end, desc = "Choose standard input file" },
   ["<Leader>rw"] = { function() require("workbench.web").start() end, desc = "Web page preview" },
+  ["<Leader>rW"] = { function() require("workbench.web").stop() end, desc = "Stop web preview" },
+  ["<Leader>rv"] = { function() require("workbench.web").open() end, desc = "Open web preview" },
+  ["<Leader>rV"] = { function() require("workbench.web").restart() end, desc = "Restart web preview" },
   ["<Leader>rm"] = { markdown_preview, desc = "Markdown preview" },
+  ["<Leader>lm"] = { mdn, desc = "Search MDN documentation" },
   ["<Leader>lo"] = {
     function()
       vim.lsp.buf.code_action {

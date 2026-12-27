@@ -12,9 +12,10 @@ Personal Neovim configuration built on [AstroNvim 6](https://github.com/AstroNvi
 - **Search and navigation**: Snacks Picker, Flash, Harpoon, Aerial, Trouble, Treesitter context, Grug-far, yank history, smooth scrolling.
 - **Editing**: mini.move, mini.ai, mini.surround, mini.align, mini.splitjoin, dial.nvim, text-case.nvim, autoformatting, Neovim 0.13+ multi-cursors.
 - **Development**: AstroLSP, Blink completion, DAP debugging, Overseer file/project run and build, Neotest, code coverage.
+- **Web (JS/TS)**: TypeScript LSP tuned for detailed completion and hover docs, signature help, Tailwind CSS and Emmet LSPs, JSDoc generation, npm version hints, color previews, DevDocs/MDN lookup, SchemaStore validation, TypeScript error translations, and web snippets.
 - **Projects**: automatic detection of Cargo, Go, CMake, Make, Maven, Gradle, .NET, Node.js (npm/pnpm/Yarn/Bun), Python; environment, argument and stdin selection; tasks, repeat and stop process controls.
 - **Languages**: Bash, HTML/CSS, JavaScript/TypeScript/JSX/TSX, C/C++, C#, Python, Java, Rust, Go, Lua, Dockerfile, YAML/Compose, JSON/JSONC, TOML, Markdown, SQL, LaTeX.
-- **Extras**: Kulala HTTP client, vim-dadbod-ui databases, Markdown and static web previews, VimTeX, Refactoring.nvim, optional hardtime and Obsidian.
+- **Extras**: Kulala HTTP client, vim-dadbod-ui databases, Markdown and web previews with dev-server detection, VimTeX, Refactoring.nvim, optional hardtime and Obsidian.
 - **Git**: LazyGit, Gitsigns with toggleable inline blame, Diffview, line/selection history, worktree management.
 - **Appearance**: monochrome `astrodark` theme, English which-key labels, adaptive statusline, ASCII mode without Nerd Fonts.
 
@@ -25,6 +26,7 @@ Personal Neovim configuration built on [AstroNvim 6](https://github.com/AstroNvi
 - **Node.js with npm**, **Python**, **Go**, **Rust** (with `rustfmt` and `rust-src`), **JDK**, **.NET SDK** for the corresponding languages and tools.
 - **Nerd Font** recommended for icons. Without one, start with `NVIM_ASCII=1 nvim`.
 - **Firefox** for web debugging; **pdflatex** for LaTeX.
+- **Browser** for MDN search and Markdown/DevDocs previews; **internet access** on first use of `npx live-server` or `:DevdocsInstall`.
 
 Plugins and tools are installed by lazy.nvim and Mason. Larger SDKs live outside Git in `~/.local/share/nvim/sdk` and are added to Neovim's environment by [lua/core/toolchains.lua](lua/core/toolchains.lua).
 
@@ -77,7 +79,7 @@ Choose a profile with `NVIM_PROFILE` or in the local file `lua/local.lua` (ignor
 | Profile | Mason tool set |
 | --- | --- |
 | `minimal` | Lua, Bash, JSON/YAML/TOML, Treesitter |
-| `web` | `minimal` + HTML/CSS/JS/TS, ESLint, Biome, Prettier, Firefox/JS DAP |
+| `web` | `minimal` + HTML/CSS/JS/TS, Tailwind CSS, Emmet, ESLint, Biome, Prettier, Firefox/JS DAP |
 | `systems` | `minimal` + C/C++, Rust, Go, Clang/CodeLLDB/Delve, cargo-nextest |
 | `backend` | `minimal` + Python, Java, C#, Go, SQL, Docker, matching DAP adapters |
 | `full` | everything above plus Markdown and LaTeX |
@@ -107,11 +109,16 @@ return {
 | [lua/plugins/](lua/plugins/) | Plugin specs and keymap groups |
 | [lua/plugins/editor.lua](lua/plugins/editor.lua) | mini.move, dial, text-case, mini.ai, Oil, rainbow-delimiters, render-markdown, Trouble, refactoring |
 | [lua/plugins/tools.lua](lua/plugins/tools.lua) | Kulala, vim-dadbod, VimTeX, Markdown Preview, coverage |
+| [lua/plugins/web.lua](lua/plugins/web.lua) | SchemaStore, TypeScript error translation, Neogen, package-info, nvim-emmet, nvim-devdocs |
+| [lua/plugins/completion.lua](lua/plugins/completion.lua) | Blink completion, large documentation window, signature help and ghost text |
+| [lua/languages/web.lua](lua/languages/web.lua) | TypeScript, Tailwind CSS and Emmet LSP settings |
+| [lua/snippets/web.lua](lua/snippets/web.lua) | Shared JavaScript/TypeScript and React snippet definitions |
+| [luasnippets/](luasnippets/) | Per-filetype LuaSnip collections for JS, TS, JSX and TSX |
 | [lua/plugins/shortcuts.lua](lua/plugins/shortcuts.lua) | User-defined shortcuts and command groups |
 | [lua/plugins/interface.lua](lua/plugins/interface.lua) | Dashboard, statusline, Neo-tree, notifications |
 | [lua/plugins/astrocore.lua](lua/plugins/astrocore.lua) | Options, diagnostics, autocmds and shared keys |
 | [lua/plugins/astrolsp.lua](lua/plugins/astrolsp.lua) | LSP configuration assembled from language modules and formatting |
-| [lua/plugins/astroui.lua](lua/plugins/astroui.lua) | Theme and highlights for rainbow-delimiters, render-markdown, Trouble |
+| [lua/plugins/astroui.lua](lua/plugins/astroui.lua) | Theme, color highlighting and highlights for rainbow-delimiters, render-markdown, Trouble |
 | [lua/workbench/run.lua](lua/workbench/run.lua) | Current-file runner, arguments, env, stdin, Overseer tasks |
 | [lua/workbench/build.lua](lua/workbench/build.lua) | Project detection and run/build/check/test/clean/clippy/asan actions |
 | [lua/workbench/projects.lua](lua/workbench/projects.lua) | Favorite and recent projects, sessions, info, terminal |
@@ -119,7 +126,7 @@ return {
 | [lua/workbench/edit.lua](lua/workbench/edit.lua) | Line duplication, dial, text case |
 | [lua/workbench/python.lua](lua/workbench/python.lua) | Python environment discovery/selection and LSP restart |
 | [lua/workbench/git.lua](lua/workbench/git.lua) | Worktrees, branch comparison, line history |
-| [lua/workbench/web.lua](lua/workbench/web.lua) | Static web preview server |
+| [lua/workbench/web.lua](lua/workbench/web.lua) | Web preview with project dev-server detection, open/restart/stop lifecycle |
 | [lua/workbench/mode.lua](lua/workbench/mode.lua) | Focus, Zen and Zoom |
 | [lua/workbench/session.lua](lua/workbench/session.lua) | Session restore |
 | [lua/workbench/history.lua](lua/workbench/history.lua) | Recent yank history |
@@ -172,6 +179,18 @@ return {
 - Formatters: StyLua, shfmt, Prettier, Ruff, clangd + clang-format, rustfmt, gofumpt, Taplo, latexindent.
 - `Space l f` formats a file or selection; `Space l o` organizes imports; `Space l p` selects a Python interpreter and restarts `pyright`/`ruff`.
 - `Space l e`, `Space l v`, `Space l n` extract a function, extract a variable and inline a variable via Refactoring.nvim.
+- `Space l j` generates JSDoc/TSDoc with Neogen; `Space l m` searches MDN for the word under the cursor; `Space l b` opens the DevDocs reference for the current filetype.
+
+### Web development
+
+- `blink.cmp` opens 16 completion rows and a larger documentation window (up to 112×30, delay 60 ms), preselects the first item without auto-inserting, shows ghost text, and provides signature help with a scrollable documentation pane.
+- TypeScript LSP (`ts_ls`) enables snippet completions, auto-imports, import completions, optional chaining completions, JSDoc display, function-call completion snippets, and includes function parameter inlay hints when hints are toggled on. Hover length is raised to 2000 characters.
+- Tailwind CSS LSP runs for HTML, CSS, JS, TS, JSX and TSX with class validation and diagnostics. Emmet LSP runs for HTML/CSS/JSX/TSX; `Space l E` wraps a node or visual selection with an Emmet abbreviation.
+- `package.json` gets asynchronous npm version hints; `Space l P` forces a refresh. `nvim-highlight-colors` previews HEX/RGB/HSL, CSS variables and Tailwind colors inline (`Space u M` toggles), and `SchemaStore.nvim` validates JSON/YAML files against catalog schemas.
+- TypeScript diagnostics are translated into readable explanations by `ts-error-translator.nvim`. Neogen inserts JSDoc/TSDoc templates with LuaSnip fields.
+- DevDocs can be installed and updated offline, for example `:DevdocsInstall javascript node react typescript html css`. `Space l b` opens the current documentation in a floating window; `:DevdocsOpen` opens the picker.
+- Built-in web snippets include `clg`, `cer`, `ctb`, `ael`, `afn`, `asfn`, `fetch`, `express`, `ust`, `uef`, `urf` and `tc`; friendly-snippets continues to supply `qs`, `qsa`, `rfc`, JSX and other common patterns.
+- Use the profile's web Mason group when working only on frontend projects: `NVIM_PROFILE=web nvim`.
 
 ### Running, building and projects
 
@@ -180,7 +199,7 @@ return {
 - `Ctrl-F8` or `Space r l` repeats the last Overseer task; `Space r s` stops running processes; `Space r o` opens the last output.
 - `Space r e` selects a `.env` file for tasks; `Space r i` selects a stdin file.
 - `Space r p`, `Space r t`, `Space r a` choose, list and act on Overseer tasks.
-- `Space r w` starts a static site preview via `live-server` (or `python3 -m http.server`); `Space r m` toggles Markdown preview.
+- `Space r w` starts the web preview. A `package.json` `dev`/`start`/`serve` script runs first (`npm run dev`-style via the detected package manager) and the browser opens when the port responds; Vite defaults to 5173, Next/React Scripts to 3000, Astro to 4321, webpack to 8080, and `--port` in the script is honored. Without a project script, `live-server` via `npx`/PATH is used, falling back to `python3 -m http.server`. `Space r W` stops it, `Space r v` reopens the URL and `Space r V` restarts it. `Space r m` toggles Markdown preview.
 - Projects: `Space P p` pick, `Space P r` recent/favorites, `Space P a/d` favorite, `Space P s` save session, `Space P c` close, `Space P i` info, `Space P t` project terminal.
 - Detection markers: `.csproj/.sln/.slnx`, `Cargo.toml`, `go.mod`, `pom.xml`, `build.gradle*`, `CMakeLists.txt`, `Makefile`, `package.json`, `pyproject.toml`/`requirements.txt`/`manage.py`.
 - Python environments are discovered in `.venv`, `venv`, then `VIRTUAL_ENV`/`CONDA_PREFIX`; a selection can be saved per project.
@@ -215,8 +234,8 @@ return {
 | Languages / files | Server | Formatter | Run / debug / tests |
 | --- | --- | --- | --- |
 | Shell (`sh`, Bash) | bash-language-server, ShellCheck | shfmt | `bash file`, bash-debug-adapter |
-| HTML, CSS | HTML/CSS LS, Emmet | Prettier | Browser / `WebPreview` / Firefox DAP |
-| JS, TS, JSX, TSX | typescript-language-server, ESLint, Biome | Prettier | Node / tsx, js-debug-adapter; Neotest Vitest/Jest |
+| HTML, CSS | HTML/CSS LS, Tailwind CSS, Emmet | Prettier | Browser / `WebPreview` / Firefox DAP |
+| JS, TS, JSX, TSX | typescript-language-server, Tailwind CSS, Emmet, ESLint, Biome | Prettier | Node / tsx, js-debug-adapter; Neotest Vitest/Jest |
 | C, C++ | clangd | clangd + clang-format | C17/C++20, CodeLLDB, CMake ASan/UBSan |
 | C# | csharp-ls | csharp-ls | `dotnet run/build/test`, netcoredbg; Neotest .NET |
 | Python | Pyright, Ruff | Ruff | selected Python, debugpy; Neotest Python; pytest |
@@ -246,7 +265,12 @@ return {
 | `:RunProject`, `:BuildProject`, `:CheckProject`, `:TestProject`, `:CleanProject`, `:ProjectInfo` | Project actions |
 | `:ProjectPick`, `:ProjectRecent`, `:ProjectFavorite`, `:ProjectSaveSession`, `:ProjectClose`, `:ProjectTerminal` | Project management |
 | `:PythonSelectEnv` | Select Python environment |
-| `:WebPreview`, `:WebPreviewStop` | Static site preview |
+| `:WebPreview`, `:WebPreviewStop`, `:WebPreviewOpen`, `:WebPreviewRestart` | Start, stop, open or restart web preview |
+| `:DevdocsInstall`, `:DevdocsUpdate`, `:DevdocsUpdateAll` | Install or update offline DevDocs references |
+| `:DevdocsOpen`, `:DevdocsOpenCurrentFloat` | Open the DevDocs picker or current filetype reference |
+| `:PackageInfoShowForce`, `:PackageInfoToggle` | Refresh or toggle npm dependency version hints |
+| `:Neogen` | Generate a JSDoc/TSDoc annotation |
+| `:HighlightColors Toggle` | Toggle inline color previews |
 | `:MarkdownPreview`, `:MarkdownPreviewToggle`, `:MarkdownPreviewStop` | Markdown browser preview |
 | `:checkhealth`, `:checkhealth vim.lsp` | Neovim and LSP diagnostics |
 
