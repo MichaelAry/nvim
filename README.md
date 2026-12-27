@@ -16,6 +16,7 @@ Personal Neovim configuration built on [AstroNvim 6](https://github.com/AstroNvi
 - **Projects**: automatic detection of Cargo, Go, CMake, Make, Maven, Gradle, .NET, Node.js (npm/pnpm/Yarn/Bun), Python; environment, argument and stdin selection; tasks, repeat and stop process controls.
 - **Languages**: Bash, HTML/CSS, JavaScript/TypeScript/JSX/TSX, C/C++, C#, Python, Java, Rust, Go, Lua, Dockerfile, YAML/Compose, JSON/JSONC, TOML, Markdown, SQL, LaTeX.
 - **Extras**: Kulala HTTP client, vim-dadbod-ui databases, Markdown and web previews with dev-server detection, VimTeX, Refactoring.nvim, optional hardtime and Obsidian.
+- **Integrated study workspace** ([Russian documentation](docs/nvim-workspace.md)): embedded graphical browser (shoji via Docker) and text browser (lynx/w3m/elinks), graphical PDF reader with Poppler caching/bookmarks/search/text/dark modes, image viewer with inline Markdown images and math, safe read-only document previews (DOCX/ODT/RTF/EPUB via pandoc), Obsidian vault navigation, LaTeX PDF refresh, and four workspace layouts under the `Space s` prefix.
 - **Git**: LazyGit, Gitsigns with toggleable inline blame, Diffview, line/selection history, worktree management.
 - **Appearance**: monochrome `astrodark` theme, English which-key labels, adaptive statusline, ASCII mode without Nerd Fonts.
 
@@ -25,8 +26,9 @@ Personal Neovim configuration built on [AstroNvim 6](https://github.com/AstroNvi
 - **Git**, a C compiler, `tar`, `curl`, `ripgrep` for plugins, Treesitter and search.
 - **Node.js with npm**, **Python**, **Go**, **Rust** (with `rustfmt` and `rust-src`), **JDK**, **.NET SDK** for the corresponding languages and tools.
 - **Nerd Font** recommended for icons. Without one, start with `NVIM_ASCII=1 nvim`.
-- **Firefox** for web debugging; **pdflatex** for LaTeX.
+- **Firefox** for web debugging; **pdflatex** and a TeX Live installation for LaTeX.
 - **Browser** for MDN search and Markdown/DevDocs previews; **internet access** on first use of `npx live-server` or `:DevdocsInstall`.
+- **Workspace viewer tools**: `kitty`/Ghostty and Docker (image `shoji:0.4.0`) for the graphical browser; `lynx`/`w3m`/`elinks` for the text browser; Poppler (`pdftoppm`, `pdftotext`, `pdfinfo`, `pdftohtml`), ImageMagick and Ghostscript for PDF/images; `pandoc` for office document previews; user-local `latexmk` for LaTeX (the fallback is `pdflatex`). See [docs/nvim-workspace.md](docs/nvim-workspace.md).
 
 Plugins and tools are installed by lazy.nvim and Mason. Larger SDKs live outside Git in `~/.local/share/nvim/sdk` and are added to Neovim's environment by [lua/core/toolchains.lua](lua/core/toolchains.lua).
 
@@ -118,6 +120,14 @@ return {
 | [lua/plugins/interface.lua](lua/plugins/interface.lua) | Dashboard, statusline, Neo-tree, notifications |
 | [lua/plugins/astrocore.lua](lua/plugins/astrocore.lua) | Options, diagnostics, autocmds and shared keys |
 | [lua/plugins/astrolsp.lua](lua/plugins/astrolsp.lua) | LSP configuration assembled from language modules and formatting |
+| [lua/plugins/browser.lua](lua/plugins/browser.lua) | shoji graphical browser lazy spec |
+| [lua/plugins/pdf.lua](lua/plugins/pdf.lua) | pdfreader.nvim lazy spec and integration setup |
+| [lua/plugins/workspace.lua](lua/plugins/workspace.lua) | `<Leader>s` workspace mappings |
+| [lua/workspace/](lua/workspace/) | Browser, PDF, documents, images, LaTeX, layouts, commands, health |
+| [autoload/vimtex/view/workspace.vim](autoload/vimtex/view/workspace.vim) | VimTeX viewer adapter for the integrated PDF reader |
+| [scripts/shoji-container/Dockerfile](scripts/shoji-container/Dockerfile) | Reproducible container image build for shoji |
+| [scripts/shoji-launcher.sh](scripts/shoji-launcher.sh) | Launcher installed as `~/.local/bin/shoji` |
+| [docs/nvim-workspace.md](docs/nvim-workspace.md) | Russian guide to the integrated workspace |
 | [lua/plugins/astroui.lua](lua/plugins/astroui.lua) | Theme, color highlighting and highlights for rainbow-delimiters, render-markdown, Trouble |
 | [lua/workbench/run.lua](lua/workbench/run.lua) | Current-file runner, arguments, env, stdin, Overseer tasks |
 | [lua/workbench/build.lua](lua/workbench/build.lua) | Project detection and run/build/check/test/clean/clippy/asan actions |
@@ -272,11 +282,17 @@ return {
 | `:Neogen` | Generate a JSDoc/TSDoc annotation |
 | `:HighlightColors Toggle` | Toggle inline color previews |
 | `:MarkdownPreview`, `:MarkdownPreviewToggle`, `:MarkdownPreviewStop` | Markdown browser preview |
-| `:checkhealth`, `:checkhealth vim.lsp` | Neovim and LSP diagnostics |
+| `:checkhealth`, `:checkhealth workspace`, `:checkhealth vim.lsp` | Neovim, workspace and LSP diagnostics |
+| `:Browser [url]`, `:BrowserSplit`, `:BrowserVSplit`, `:BrowserTab`, `:BrowserText`, `:BrowserGUI`, `:BrowserExternal`, `:BrowserSearch`, `:BrowserOpenUnderCursor`, `:BrowserLocalhost [port]`, `:BrowserReload`, `:BrowserBack`, `:BrowserForward`, `:BrowserClose` | Integrated browser |
+| `:PdfOpen [file]`, `:PdfSplit`, `:PdfVSplit`, `:PdfTab`, `:PdfNext`, `:PdfPrev`, `:PdfFirst`, `:PdfLast`, `:PdfPage [n]`, `:PdfZoomIn`, `:PdfZoomOut`, `:PdfZoomReset`, `:PdfDark`, `:PdfLight`, `:PdfText`, `:PdfSearch [query]`, `:PdfBookmark [comment]`, `:PdfBookmarks`, `:PdfToc`, `:PdfRecent`, `:PdfExternal [file]`, `:PdfClose` | Integrated PDF reader |
+| `:DocumentOpen [file]`, `:DocumentPreview [file]`, `:DocumentExternal [file]` | Document viewing and read-only previews |
+| `:ImageOpen [file]`, `:ImageVSplit`, `:ImageHSplit`, `:ImageTab`, `:ImageExternal [file]`, `:ImageZoomIn`, `:ImageZoomOut`, `:ImageZoomReset`, `:ImageFit`, `:ImageClose` | Image viewer |
+| `:StudyWorkspace [notes] [pdf]`, `:ResearchWorkspace [notes] [url]`, `:DevWorkspace [source] [url]`, `:LatexWorkspace [tex]` | Workspace layouts |
 
 ## Maintenance and recovery
 
 - Backups live in `~/.local/state/nvim/config-backups/`; the last 15 are kept, while `prerestore-*` safety copies are not pruned automatically.
+- The workspace extension backup is stored separately in `~/.local/state/nvim/workspace-backups/20261227-201106/` with `manifest.txt` and exact rollback commands in [docs/nvim-workspace.md](docs/nvim-workspace.md).
 - Archives are created before `:Lazy update`, `:Lazy sync`, before restore, and via `Space p B` / `:ConfigBackup`.
 - Restore manually by extracting an archive or run `:ConfigRestore`, then `:Lazy restore`.
 - `scripts/generate-keymaps.lua` generates `KEYMAPS.generated.md` from an active session; `scripts/check-keymaps.lua` verifies `KEYMAPS.md` coverage.
@@ -301,12 +317,16 @@ NVIM_NO_RESTORE=1 nvim --headless -u init.lua \
 
 ## Optional plugins
 
-`hardtime.nvim` and `obsidian.nvim` are disabled by default. Enable them in `lua/local.lua`:
+`hardtime.nvim` is disabled by default. `obsidian.nvim` (community fork `obsidian-nvim/obsidian.nvim`) is enabled for Markdown when `optional.obsidian = true` (the default); it auto-detects an existing vault (`OBSIDIAN_VAULT`, `~/Documents/Main`, `~/notes`) and disables its UI layer to keep the existing theme. Override in `lua/local.lua`:
 
 ```lua
 return {
-  optional = { hardtime = true, obsidian = true },
+  optional = { hardtime = true, obsidian = false },
+  workspace = {
+    browser = { backend = "text" }, -- or "auto", "graphical", "external"
+    pdf = { render_quality = 150, dark_mode = false },
+  },
 }
 ```
 
-`presence.nvim` is enabled with `NVIM_DISCORD=1`.
+`presence.nvim` is enabled with `NVIM_DISCORD=1`. See [docs/nvim-workspace.md](docs/nvim-workspace.md) for workspace configuration, commands, keymaps, health checks, backup and rollback.

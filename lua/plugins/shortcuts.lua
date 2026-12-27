@@ -38,7 +38,7 @@ local function mdn()
   local query = vim.fn.input("MDN search: ", vim.fn.expand "<cword>")
   query = vim.trim(query)
   if query == "" then return end
-  vim.ui.open("https://developer.mozilla.org/en-US/search?q=" .. vim.fn.urlencode(query))
+  vim.ui.open("https://developer.mozilla.org/en-US/search?q=" .. require("workspace.utils").urlencode(query))
 end
 
 local normal = {

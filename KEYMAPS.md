@@ -11,6 +11,7 @@ Press `Space` and wait: which-key shows available commands. `Space ?` searches a
 - [Buffers](#buffers)
 - [Search and navigation](#search-and-navigation)
 - [Workspace and modes](#workspace-and-modes)
+- [Study workspace: browser, PDF, documents, images](#study-workspace-browser-pdf-documents-images)
 - [Bookmarks, cursors and yank history](#bookmarks-cursors-and-yank-history)
 - [Git](#git)
 - [Code and LSP](#code-and-lsp)
@@ -158,6 +159,82 @@ The Russian layout is mapped to physical QWERTY positions in normal mode; typing
 | `Space y p` | Copy full path of current file to system clipboard |
 | `Space a a` | Align lines or selection by separator |
 | `Space a A` | Align with preview |
+
+## Study workspace: browser, PDF, documents, images
+
+The `<Leader>s` prefix is dedicated to the integrated study workspace (existing mappings are not overwritten). Full Russian documentation: [docs/nvim-workspace.md](docs/nvim-workspace.md).
+
+| Mode | Keys | Action |
+| --- | --- | --- |
+| n | `Space s` | Study and workspace command group (which-key) |
+| n | `Space s b` | Browser: open URL or local file (default backend) |
+| n | `Space s g` | Browser: embedded graphical browser (shoji) |
+| n | `Space s t` | Browser: embedded text browser (w3m/lynx/elinks) |
+| n | `Space s s` | Browser: search the web |
+| n, x | `Space s u` | Browser: open URL under cursor / selection |
+| n | `Space s v` | Browser: open in vertical split |
+| n | `Space s h` | Browser: open in horizontal split |
+| n | `Space s n` | Browser: open in new tab |
+| n | `Space s l` | Browser: open localhost:3000 |
+| n | `Space s e` | Browser: open in external browser |
+| n | `Space s r` | Browser: reload page |
+| n | `Space s [` | Browser: back |
+| n | `Space s ]` | Browser: forward |
+| n | `Space s x` | Browser: close |
+| n | `Space s p o` | PDF: open |
+| n | `Space s p v` | PDF: open in vertical split |
+| n | `Space s p h` | PDF: open in horizontal split |
+| n | `Space s p t` | PDF: open in new tab |
+| n | `Space s p r` | PDF: recent documents |
+| n | `Space s p b` | PDF: bookmarks |
+| n | `Space s p c` | PDF: table of contents |
+| n | `Space s p s` | PDF: search document |
+| n | `Space s p d` | PDF: toggle dark mode |
+| n | `Space s p e` | PDF: open externally |
+| n | `Space s p q` | PDF: close viewer |
+| n | `Space s d o` | Document: open |
+| n | `Space s d p` | Document: preview read-only |
+| n | `Space s d e` | Document: open externally |
+| n, x | `Space s o` | Document: open link / attachment under cursor or selection |
+| n | `Space s i o` | Image: open |
+| n | `Space s i v` | Image: open in vertical split |
+| n | `Space s i h` | Image: open in horizontal split |
+| n | `Space s i t` | Image: open in new tab |
+| n | `Space s i e` | Image: open externally |
+| n | `Space s w s` | Workspace: study (notes + PDF) |
+| n | `Space s w r` | Workspace: research (notes + browser) |
+| n | `Space s w d` | Workspace: dev (source + browser + terminal) |
+| n | `Space s w l` | Workspace: LaTeX (source + PDF) |
+
+### Buffer-local viewer keys
+
+| Buffer | Keys | Action |
+| --- | --- | --- |
+| PDF | `j` / `k` | Scroll down / up (native cursor movement in text mode) |
+| PDF | `h` / `l` | Previous / next page |
+| PDF | `n` / `p` | Next / previous page |
+| PDF | `gg` / `G` | First / last page |
+| PDF | `+` / `-` | Zoom in / out |
+| PDF | `=` | Reset zoom (fit window) |
+| PDF | `/` | Search the document text (Telescope picker) |
+| PDF | `b` | Add bookmark with optional comment |
+| PDF | `B` | Bookmarks picker |
+| PDF | `t` | Table of contents picker |
+| PDF | `d` | Toggle dark mode |
+| PDF | `q` | Close PDF viewer |
+| PDF | `z` / `e` | Upstream pdfreader zoom in / reset |
+| Image | `+` / `-` / `=` | Zoom in / out / fit to window |
+| Image | `q` | Close image viewer |
+| Text browser | `q` | Close text browser |
+| Text browser | `i`, `Enter` | Resume browser input |
+| Text browser | `r` | Reload page |
+| Text browser | `h` / `Left` | Back |
+| Text browser | `l` / `Right` | Forward / follow link |
+| Text browser | `/` | Search within page |
+| Shoji page | `j` / `k`, `Ctrl-d` / `Ctrl-u`, `gg` / `G` | Scroll / page / top-bottom |
+| Shoji page | `b` / `f` / `r` | Back / forward / reload |
+| Shoji page | `o` / `i` / `q` | Address / force typing / close |
+| Office preview | `q` / `e` | Close preview / open source externally |
 
 ## Bookmarks, cursors and yank history
 
@@ -717,4 +794,10 @@ Snacks Picker and other plugins also provide their own window-local mappings; us
 - **Python environment**: `Space l p` saves the selected interpreter for the project root and restarts Pyright/Ruff.
 - **Project actions**: `Space r B`, `r c`, `r k`, `r A`, `r R`, `Shift-F8` depend on detected project and available command/marker. Single-file execution uses `F8`/`Space r r` and `Space r b`.
 - **Terminal function keys**: `Shift-F5`, `Ctrl-F5`, `Shift-F9`, `Shift-F11` may arrive as `F17`, `F29`, `F21`, `F23` in some terminals; AstroNvim maps both forms automatically.
+- **Browser**: `Space s g` / graphical mode require kitty or Ghostty, `nvim_ui_send`, the `shoji` lazy plugin and Docker image `shoji:0.4.0`; otherwise graphical mode falls back to the text browser with a notification. `Space s t` needs `w3m`, `lynx` or `elinks`. `Space s l` opens `http://127.0.0.1:3000/` (`:BrowserLocalhost [port]` accepts another port). `Space s u` and `Space s o` work when a URL/link is under the cursor or selected.
+- **PDF**: `Space s p ...` documentation and rendering need `pdftoppm`, `pdftotext`, `pdfinfo`, `pdftohtml`, ImageMagick `magick` (dark mode) and the `pdfreader.nvim` lazy plugin; unsupported terminals automatically use text mode. Buffer-local PDF keys exist only in `*.pdf` buffers.
+- **Documents**: `Space s d o` / `Space s d p` / `Space s o` use native Neovim for Markdown/text/HTML, the PDF/image viewers where applicable, and `pandoc` for DOCX/ODT/RTF/EPUB read-only previews. `Space s o` resolves Markdown links, wiki links and Obsidian attachments.
+- **Images**: image buffers require a supported terminal (kitty/ghostty) for graphical display; SVG/TIFF/AVIF need ImageMagick. Remote Markdown images are blocked unless `workspace.images.allow_remote = true`.
+- **Workspaces**: `Space s w ...` and `:StudyWorkspace`, `:ResearchWorkspace`, `:DevWorkspace`, `:LatexWorkspace` require the relevant files/pickers; cancellation creates no tab. `LatexWorkspace` works with VimTeX/TeX Live; PDF refresh needs a successful compilation.
+- **Obsidian**: `obsidian.nvim` loads on Markdown buffers when `optional.obsidian = true`; the existing vault is auto-detected (`OBSIDIAN_VAULT`, `~/Documents/Main`, `~/notes`).
 - **Documentation checks**: `scripts/check-keymaps.lua` verifies coverage of global leader mappings in this file; `scripts/generate-keymaps.lua` writes `KEYMAPS.generated.md`.

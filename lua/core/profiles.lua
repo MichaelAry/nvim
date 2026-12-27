@@ -52,11 +52,60 @@ local defaults = {
   },
   optional = {
     hardtime = false,
-    obsidian = false,
+    obsidian = true,
   },
   backups = {
     enabled = true,
     keep = 15,
+  },
+  workspace = {
+    browser = {
+      enabled = true,
+      backend = "auto", -- auto | text | graphical | external
+      text_browser = "auto", -- auto | w3m | lynx | elinks
+      search_engine = "duckduckgo", -- duckduckgo | google | startpage | wikipedia | yandex
+      search_url = nil, -- optional custom search URL prefix; %s is replaced with the encoded query
+      home = "https://duckduckgo.com/",
+      external = "xdg-open",
+      graphical = {
+        enabled = true,
+        shoji_bin = "shoji",
+        docker = "docker",
+        container_image = "shoji:0.4.0",
+      },
+    },
+    pdf = {
+      enabled = true,
+      dark_mode = false,
+      render_quality = 150, -- DPI used by pdftoppm
+      cache_pages = 200,
+      cache_limit_mb = 256,
+      remember_position = true,
+      external = "xdg-open",
+    },
+    images = {
+      enabled = true,
+      allow_remote = false, -- remote Markdown images are blocked unless explicitly enabled
+      external = "xdg-open",
+    },
+    documents = {
+      enabled = true,
+      directory = vim.fn.expand "~/Documents",
+      cache_files = 100,
+      cache_limit_mb = 32,
+      external = "xdg-open",
+    },
+    latex = {
+      enabled = true,
+      auto_preview = true,
+    },
+    layouts = {
+      enabled = true,
+      split_direction = "vertical", -- vertical (side by side) | horizontal (stacked)
+      split_ratio = 0.5, -- fraction of columns/rows used by the first pane
+      terminal_height = 12,
+      dev_url = "http://127.0.0.1:3000",
+    },
   },
 }
 

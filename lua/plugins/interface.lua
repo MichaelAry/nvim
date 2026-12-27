@@ -49,6 +49,32 @@ return {
       end
       opts.scroll = vim.tbl_deep_extend("force", opts.scroll or {}, { enabled = cfg.ui.smooth_scroll })
       opts.scope = vim.tbl_deep_extend("force", opts.scope or {}, { enabled = cfg.ui.current_scope })
+      opts.image = vim.tbl_deep_extend("force", opts.image or {}, {
+        enabled = cfg.workspace.images.enabled ~= false,
+        -- PDF files are owned by the integrated PDF reader, not Snacks.
+        formats = {
+          "png",
+          "jpg",
+          "jpeg",
+          "gif",
+          "bmp",
+          "webp",
+          "tiff",
+          "tif",
+          "svg",
+          "heic",
+          "avif",
+          "mp4",
+          "mov",
+          "avi",
+          "mkv",
+          "webm",
+          "icns",
+        },
+        doc = { enabled = cfg.features.markdown ~= false and cfg.workspace.images.enabled ~= false, inline = true, float = true },
+        math = { enabled = true },
+        resolve = function(file, src) return require("workspace.images").resolve(file, src) end,
+      })
     end,
   },
   {

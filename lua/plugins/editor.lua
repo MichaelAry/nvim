@@ -118,10 +118,26 @@ return {
     opts = { max_count = 3, restriction_mode = "block" },
   },
   {
-    "epwalsh/obsidian.nvim",
+    "obsidian-nvim/obsidian.nvim",
     enabled = cfg.optional.obsidian,
     ft = "markdown",
     dependencies = { "nvim-lua/plenary.nvim" },
-    opts = { workspaces = { { name = "notes", path = vim.env.OBSIDIAN_VAULT or "~/notes" } } },
+    opts = function()
+      local vault = vim.env.OBSIDIAN_VAULT
+      if not vault or vault == "" then
+        for _, candidate in ipairs { vim.fn.expand "~/Documents/Main", vim.fn.expand "~/notes" } do
+          if vim.fn.isdirectory(candidate .. "/.obsidian") == 1 then
+            vault = candidate
+            break
+          end
+        end
+      end
+      vault = vault or vim.fn.expand "~/Documents/Main"
+      return {
+        legacy_commands = false,
+        ui = { enabled = false },
+        workspaces = { { name = vim.fs.basename(vault), path = vault } },
+      }
+    end,
   },
 }

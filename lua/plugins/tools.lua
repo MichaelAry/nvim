@@ -44,8 +44,14 @@ return {
     enabled = cfg.features.latex,
     ft = { "tex", "plaintex", "bib" },
     init = function()
-      vim.g.vimtex_compiler_method = vim.fn.executable "latexmk" == 1 and "latexmk" or "pdflatex"
-      vim.g.vimtex_view_method = "general"
+      vim.g.vimtex_compiler_method = vim.fn.executable "latexmk" == 1 and "latexmk" or "generic"
+      if vim.g.vimtex_compiler_method == "generic" then
+        vim.g.vimtex_compiler_generic = {
+          command = "pdflatex -interaction=nonstopmode -synctex=1 @tex",
+        }
+      end
+      vim.g.vimtex_view_method = "workspace"
+      vim.g.vimtex_view_automatic = cfg.workspace.latex.auto_preview and 1 or 0
       vim.g.vimtex_view_general_viewer = "xdg-open"
       vim.g.vimtex_quickfix_mode = 0
       vim.g.tex_conceal = ""
